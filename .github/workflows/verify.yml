@@ -16,6 +16,7 @@ jobs:
       - run: npx playwright install --with-deps chrome
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run test:unit
       - run: npm run test:server
       - run: npm run test:browser
       - run: npm run build

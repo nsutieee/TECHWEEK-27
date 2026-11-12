@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import AnalyticsConsent from '../components/AnalyticsConsent';
+import { fontVariables } from './fonts';
 import { siteConfig } from '../lib/site-config';
 
 export const metadata: Metadata = {
@@ -37,5 +38,5 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="en"><body>{children}<AnalyticsConsent enabled={siteConfig.policiesReviewed} /></body></html>;
+  return <html lang="en" className={fontVariables}><body>{children}<AnalyticsConsent enabled={siteConfig.policiesReviewed} /></body></html>;
 }

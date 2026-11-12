@@ -29,7 +29,7 @@ const worstPhotos: readonly PublicPhoto[] = expeditionPhotos.map((photo, index) 
     'A conversation about interplanetary navigation, autonomous systems, and the ideas a new crew could build together.',
     'InterstellarCommunicationProtocolDesignChallenge',
     'Students learning, sharing discoveries and working through an ambitious technical problem together.',
-  ][index],
+  ][index] ?? photo.caption,
 }));
 
 export default function UiLab() {

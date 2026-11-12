@@ -27,7 +27,7 @@ test('registration fixture preserves input on failure and shows only a real rece
   let releaseFirst!: () => void;
   const firstPending = new Promise<void>(resolve => { releaseFirst = resolve; });
   await page.route('**/api/v1/registrations', async route => {
-    keys.push(route.request().headers()['idempotency-key']);
+    keys.push(route.request().headers()['idempotency-key'] ?? '');
     calls++;
     if (calls === 1) { await firstPending; await route.fulfill({ status: 503, json: { error: { code: 'unavailable', message: 'Please try again shortly.' } } }); }
     else await route.fulfill({ status: 201, json: { data: { id: '3e87ac67-759c-47f8-bc34-5d14db878160' } } });

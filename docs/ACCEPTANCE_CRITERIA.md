@@ -84,7 +84,7 @@ Automated (axe) on every route in every tier is **necessary, not sufficient** (b
 | 3.1.1 | `lang` set on `<html>` |
 | 3.2.1, 3.2.2 | No context change on focus or input; the form never auto-submits |
 | 3.3.1, 3.3.2, 3.3.3 | Labels above inputs, an error summary with links, field errors in text with fixes suggested |
-| 3.3.7 | Team members never re-enter data already given; retries keep entered data in memory |
+| 3.3.7 | Participants never re-enter data already given; retries keep entered data in memory |
 | 3.3.8 | No cognitive test: Turnstile is non-interactive by default, with a recoverable failure message |
 | 4.1.2 | Native elements first; correct name, role and value on custom widgets (rail, dial) |
 | 4.1.3 | Submission status, errors and receipt are announced (`role="status"` or `alert`) without a focus change where that is not appropriate |
@@ -99,7 +99,9 @@ Manual passes required at Phase 8: keyboard only; NVDA with Firefox or Chrome on
 - [ ] Turnstile is verified server-side with hostname and action checks. There is no bypass path in production code (a code search proves it).
 - [ ] Idempotent create: replay returns the original receipt; changed data under the same key returns 409.
 - [ ] No endpoint returns another participant's data. No lookup by email.
-- [ ] Invite codes: 50 bits or more of entropy, stored only as an HMAC, rate-limited, with generic failure messages.
+- [ ] HackNSUT never enters the internal registration flow: `/register/hacknsut` redirects to `/hacknsut`, no catalog event uses the `hacknsut` slug, and no team routes or tables exist (D1).
+- [ ] The HackNSUT external link renders only from a confirmed, `https:`-validated URL; otherwise a non-clickable pending state.
+- [ ] No event can open online registration unless its fee is confirmed free (D8); all activation gates closed until approved.
 - [ ] Uploads: private bucket, presigned POST conditions, PDF signature check, expiry of 5 minutes or less, CORS restricted to the site origin.
 - [ ] Sheets writes use RAW; CSV-dangerous prefixes are neutralised (unit-tested).
 - [ ] Secrets are only in server env; `server-only` on every server module; a client bundle search finds no secret names.
@@ -112,9 +114,9 @@ Manual passes required at Phase 8: keyboard only; NVDA with Firefox or Chrome on
 
 | Suite | Minimum content | Gate |
 | --- | --- | --- |
-| Unit (`node:test`) | Content schema (5 days, unique slugs, valid windows); `Fact` rendering helper; `isRegistrationOpen` (every status, timezone edges); `selectTier` (every signal); flight path (stations at expected u, monotonic arc length); palette parity CSS to TS; motion token parity; rate-limit adapter fallback; contract parsing (each mode, rejections); invite code generation and validation; CSV neutralisation | Phase 1 onward |
-| Server integration (PGlite) | Existing 20 tests kept passing; migration v2 up from v1; capacity race (parallel inserts never exceed capacity); team size race; duplicate email per event; idempotent replay; outbox lease, retry and final failure; upload completion with a wrong signature rejected | Phase 7 |
-| E2E (Playwright) | Every route returns 200 and has one H1; header nav and mobile menu; day rail by pointer and by keyboard in each tier (`?scene=static|lite|full`); reduced-motion emulation; motion toggle persistence; registration happy path for each mode with Turnstile test keys; each error code's UI; closed, pending and full states; receipt focus; 404 page | Phases 2 to 7 |
+| Unit (`node:test`) | Content schema (5 days, unique slugs, valid windows); `Fact` rendering helper; `isRegistrationOpen` (every status, timezone edges); `selectTier` (every signal); flight path (stations at expected u, monotonic arc length); palette parity CSS to TS; motion token parity; rate-limit adapter fallback; contract parsing (rejections); HackNSUT exclusion and fee gating in the content schema; CSV neutralisation | Phase 1 onward |
+| Server integration (PGlite) | Existing 20 tests kept passing; migration v2 up from v1; capacity race (parallel inserts never exceed capacity); duplicate email per event; idempotent replay; outbox lease, retry and final failure; upload completion with a wrong signature rejected | Phase 7 |
+| E2E (Playwright) | Every route returns 200 and has one H1; header nav and mobile menu; day rail by pointer and by keyboard in each tier (`?scene=static|lite|full`); reduced-motion emulation; motion toggle persistence; registration happy path with Turnstile test keys; `/register/hacknsut` redirect; HackNSUT pending external CTA is not a link; each error code's UI; closed, pending and full states; receipt focus; 404 page | Phases 2 to 7 |
 | Accessibility | axe on every route in static and full tiers, zero serious or critical violations; keyboard scripts for the rail, menu, dialog and forms | Every phase |
 | Visual regression | Static-tier screenshots at 375, 768, 1440 and 1920 for every route; baselines committed; 0.1% pixel tolerance | Phase 2 onward |
 | WebGL smoke | Full tier on headed Chrome: canvas non-blank (pixel sample), no console errors, context restored after a simulated loss falls back to stills | Phase 3 onward |
@@ -199,8 +201,9 @@ Physical devices for the Phase 8 matrix:
 
 ### Phase 7: Registration v2
 - [ ] Every §4 security item is checked.
-- [ ] Server integration tests for capacity, team and idempotency races pass.
-- [ ] E2E happy path and every error state for each enabled mode.
+- [ ] Server integration tests for capacity and idempotency races pass.
+- [ ] E2E happy path and every error state for the individual mode.
+- [ ] Vercel Cron recovery: GET handler with constant-time bearer check, proven by test.
 - [ ] `after()` delivery plus cron retry proven with fault injection (provider down, then recovered).
 - [ ] Registration stays closed until `isRegistrationOpen` conditions are met; `check:launch` lists the remaining inputs.
 
@@ -213,7 +216,7 @@ Physical devices for the Phase 8 matrix:
 
 ### Phase 9: Launch
 - [ ] Production providers configured; `npm run check:launch` green.
-- [ ] One authorised real submission per enabled mode verified in the DB, email, Sheet and S3.
+- [ ] One authorised real submission per enabled event type verified in the DB, email, Sheet and S3.
 - [ ] Rollback rehearsed (previous deployment and migration plan).
 - [ ] 48-hour post-launch watch with no unresolved delivery failures.
 

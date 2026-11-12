@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "${query}",
+        "createdAt": "2026-11-12T09:39:46.279Z",
+        "reason": "Claude: false positive; scripts/download-fonts.ts builds a Google Fonts URL for the three DESIGN.md faces (Barlow Condensed, DM Sans, Space Mono), not a new font"
+      }
+    ]
+  }
+}

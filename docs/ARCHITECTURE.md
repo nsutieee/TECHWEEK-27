@@ -3,7 +3,7 @@
 Scope: the whole application. Builds on the existing registration backend; replaces the front end.
 Before writing Next.js code, read the relevant guide in `node_modules/next/dist/docs/` (AGENTS.md). Next 16.4 differs from older versions: `proxy.ts` replaces `middleware.ts`, Cache Components replaces route-segment caching config, async request APIs are required, and Next no longer overrides `scroll-behavior`.
 
-Related: [MASTER_PLAN.md](MASTER_PLAN.md) (decisions A1 to A12, open decisions D1 to D8).
+Related: [MASTER_PLAN.md](MASTER_PLAN.md) (decisions A1 to A12, approved product decisions D1 to D8).
 
 ---
 
@@ -46,7 +46,7 @@ Not adopted, with reasons: Lenis or ScrollSmoother (scroll hijack harms accessib
                       v                      v
   +-------------------------------+     +-----------+
   | Next.js route handlers (Node) |     |  AWS S3   |
-  |  /api/v1/registrations (+teams)|    | (private) |
+  |  /api/v1/registrations        |     | (private) |
   |  /api/v1/.../uploads(+complete)|    +-----------+
   |  /api/internal/deliveries     |
   |  /api/health                  |
@@ -54,10 +54,10 @@ Not adopted, with reasons: Lenis or ScrollSmoother (scroll hijack harms accessib
      |          |           |
      v          v           v
   Upstash    Turnstile    Neon Postgres (Drizzle)
-  Redis      siteverify   registrations, teams, uploads,
+  Redis      siteverify   registrations, uploads,
   (limits)                event_capacity, delivery_jobs (outbox)
                                |
-                 after() + cron sweeper
+                 after() + Vercel Cron recovery
                                v
                     Brevo (email)   Google Sheets (organiser view)
 ```
@@ -106,7 +106,7 @@ components/
   expedition/    DayRail, SceneHost (client), StationStill
   days/          DayHeader, EventList, EventRow
   hacknsut/      DayDial (24-hour dial), MissionBrief
-  registration/  EventPicker, RegistrationForm, TeamStep, ErrorSummary, Receipt, UploadStep, Turnstile
+  registration/  EventPicker, RegistrationForm, ErrorSummary, Receipt, UploadStep, Turnstile
   analytics/     AnalyticsConsent (existing, moved)
 content/
   facts.ts       Fact<T> type and helpers
@@ -153,9 +153,9 @@ Moving existing files (`app/tokens.css`, `components/AnalyticsConsent.tsx`, etc.
 | `/days/[day]` (`origin`, `nexus`, `forge`, `aurora`, `zenith`) | Day intent, date, events of the day, next and previous day | Static | No (station still) |
 | `/events/[slug]` | Event detail, rules, status, Register action | Static + status hole | No |
 | `/schedule` | All five days as one accessible list; the no-JS and no-WebGL path to everything | Static | No |
-| `/hacknsut` | Mission Control: brief, 24-hour dial, rules, team registration entry | Static + dial island | No |
-| `/register` | Event picker: open events grouped by day | Static + status hole | No |
-| `/register/[slug]` | Form for one event (individual or team mode) | Static shell + dynamic open-state check | No |
+| `/hacknsut` | Mission Control information: brief, 24-hour dial, and an external registration CTA that shows a pending state until the real URL is confirmed (D1). No internal form. | Static + dial island | No |
+| `/register` | Event picker: open events grouped by day (the existing closed-state page is preserved until Phase 7) | Dynamic hole for open state | No |
+| `/register/[slug]` | Form for one TechWeek event (`individual` policy only). `/register/hacknsut` redirects to `/hacknsut`. Unknown or non-registrable slugs return 404. | Request-time (params inside Suspense) | No |
 | `/privacy` | Notice, consent, retention, contact | Static | No |
 | `/dev/*` | UI lab, registration fixture, planet lab | `notFound()` in production | Planet lab only |
 
@@ -267,6 +267,8 @@ export interface SceneState {
 
 Asset provenance (source, licence, author, version) is recorded in `public/scene/PROVENANCE.md`.
 
+**CDN delivery (D2):** files in `public/` are not content-hashed, so every 3D asset and still carries a version in its filename (`origin-albedo.v1.ktx2`). `next.config.ts` serves `/scene/:path*` with `Cache-Control: public, max-age=31536000, immutable`, which Vercel's CDN honours. A changed asset gets a new version suffix, never an overwrite.
+
 ### 6.8 Lifecycle and resilience
 
 - **Unmount and hide:** R3F disposes owned geometries and materials on unmount. Textures cached by `useLoader` are cleared when the home route is left. Under `<Activity hidden>` (Cache Components), the canvas sets `frameloop='never'` and ScrollTriggers are reverted through `useGSAP` cleanup. Phase 3 must verify there is no GL context leak across 20 back-and-forth navigations.
@@ -304,11 +306,14 @@ export interface DayDefinition {
 ```ts
 // content/events.ts (shape)
 export type RegistrationPolicy =
-  | { readonly mode: 'pending' }                         // rules not yet confirmed
-  | { readonly mode: 'none' }                            // open attendance, no registration
-  | { readonly mode: 'external'; readonly url: string }  // confirmed external form
-  | ({ readonly mode: 'individual' } & RegistrationWindow)
-  | ({ readonly mode: 'team'; readonly teamSize: { readonly min: number; readonly max: number } } & RegistrationWindow);
+  | { readonly mode: 'pending' }                                  // rules not yet confirmed
+  | { readonly mode: 'none' }                                     // open attendance, no registration
+  | { readonly mode: 'external'; readonly url: Fact<string> }     // e.g. HackNSUT (D1); link only when confirmed
+  | ({ readonly mode: 'individual' } & RegistrationWindow);       // the only internal mode in v1
+
+// D8: fees are unknown. An event can open online registration only when its fee is confirmed as free,
+// because no payment gateway exists. A confirmed paid fee requires an approved payments phase.
+export type EventFee = { readonly kind: 'free' } | { readonly kind: 'paid'; readonly amountInr: number };
 
 export interface RegistrationWindow {
   readonly opensAt: string;                  // ISO with timezone
@@ -328,35 +333,39 @@ export interface FestivalEvent {
   readonly startsAt: Fact<string>;
   readonly endsAt: Fact<string>;
   readonly venue: Fact<string>;
+  readonly fee: Fact<EventFee>;
   readonly registration: RegistrationPolicy;
-  readonly flagship?: 'hacknsut';
 }
 ```
 
-- `content/schema.ts` validates the catalog with Zod in a unit test and at build: unique slugs, valid day IDs, `opensAt < closesAt`, team min no greater than max, capacity a positive integer, and questions with unique keys.
-- `isRegistrationOpen(event, now, serviceConfig)` is a pure function, replacing and generalising today's `registrationIsOpen`. It returns a discriminated status (`not-required`, `pending`, `not-yet-open`, `open`, `closed`, `full`, `unavailable`). The UI renders that status; it never computes its own.
-- `lib/site-config.ts` is migrated into `content/festival.ts` in Phase 1 and its tests updated. Its "invent nothing" defaults are preserved.
+HackNSUT is not an entry in the internal event catalog. It lives in `content/hacknsut.ts` with `durationHours: 24` (confirmed), `registrationUrl: Fact<string>` (pending) and its other facts pending. The schema test fails if any catalog event uses the slug `hacknsut`.
+
+- `content/schema.ts` validates the catalog with Zod in a unit test: unique slugs, valid day IDs, `opensAt < closesAt`, capacity a positive integer, questions with unique keys, no `hacknsut` slug, and no `individual` policy on an event whose fee is not confirmed free.
+- `isRegistrationOpen(event, now, serviceConfig)` (Phase 7) is a pure function, replacing and generalising today's `registrationIsOpen`. It returns a discriminated status (`not-required`, `external`, `pending`, `not-yet-open`, `open`, `closed`, `full`, `unavailable`). The UI renders that status; it never computes its own. A fee that is not confirmed free returns `pending`.
+- `lib/site-config.ts` keeps its exact exported shape in Phase 1 as a **compatibility adapter** derived from `content/`. The existing backend, its 20 server tests and `check:launch` keep working unchanged. The adapter is removed in Phase 7 when the registration code reads `content/` directly. Its "invent nothing" defaults are preserved.
 
 ## 8. Registration architecture
 
 ### 8.1 Flow (event-first)
 
+HackNSUT never enters this flow (D1): its page shows an external CTA, and `/register/hacknsut` redirects to `/hacknsut`.
+
 ```
 Event page --"Register"--> /register/[slug]
-  1. Server renders the form for the event's policy (individual | team-create | team-join)
+  1. Server renders the form for the event's `individual` policy (other policies render their status instead)
   2. Client: core fields + event questions + consent + Turnstile (action "register")
   3. Client generates Idempotency-Key (crypto.randomUUID), held in memory for safe retry
   4. POST /api/v1/registrations
        origin check -> content-type -> body <= 16 KiB -> rate limit (IP, then email+event)
-       -> Zod parse (discriminated by mode; answers validated by the event's question schema)
-       -> policy check (exists, mode matches, window open, capacity)
+       -> Zod parse (answers validated by the event's question schema)
+       -> policy check (exists, individual policy, fee confirmed free, window open, capacity)
        -> idempotency lookup (replay returns the original receipt)
        -> Turnstile siteverify (hostname + action + idempotency_key)
-       -> DB transaction: insert registration [+ team ops] [+ capacity increment] + outbox jobs
+       -> DB transaction: insert registration [+ capacity increment] + outbox jobs
        -> 201 receipt
        -> after(): attempt this registration's outbox jobs immediately
   5. Receipt UI: reference, next steps, optional upload step
-  6. Cron sweeper: POST /api/internal/deliveries (bearer CRON_SECRET) retries due jobs with backoff
+  6. Vercel Cron recovery: GET /api/internal/deliveries (Authorization: Bearer CRON_SECRET) retries due jobs with backoff
 ```
 
 ### 8.2 Contract v2 (`lib/registration/contract.ts`)
@@ -372,16 +381,12 @@ const core = {
   turnstileToken: z.string().min(1).max(2048),
 };
 
-export const registrationRequest = z.discriminatedUnion('mode', [
-  z.object({ mode: z.literal('individual'), ...core }).strict(),
-  z.object({ mode: z.literal('team-create'), teamName: cleanText(60), ...core }).strict(),   // D1
-  z.object({ mode: z.literal('team-join'), inviteCode: inviteCode, ...core }).strict(),      // D1
-]);
+export const registrationRequest = z.object({ ...core }).strict();
 ```
 
-Receipt: `{ id, eventSlug, mode, team?: { name, inviteCode? }, upload?: { token, expiresAt } }`. The invite code is returned only to the captain, once, and is also emailed.
+Receipt: `{ id, eventSlug, upload?: { token, expiresAt } }` (the existing receipt shape, extended with the slug).
 
-Error codes extend the existing set: `closed`, `invalid_request`, `captcha_failed`, `rate_limited`, `conflict`, `event_full`, `team_full`, `invite_invalid`, `unavailable`, `unauthorized`. `invite_invalid` is deliberately generic (it does not say whether a team exists).
+Error codes extend the existing set with one: `event_full`. The full set is `closed`, `invalid_request`, `captcha_failed`, `rate_limited`, `conflict`, `event_full`, `unavailable`, `unauthorized`.
 
 ### 8.3 Database schema v2 (additive migration)
 
@@ -389,20 +394,18 @@ Existing tables are kept. Additions:
 
 | Table / column | Definition | Notes |
 | --- | --- | --- |
-| `registrations.mode` | `text` enum `individual` / `captain` / `member`, default `individual` | |
-| `registrations.team_id` | `uuid null` references `teams.id` | D1 |
 | `registrations.answers` | `jsonb not null default '{}'` | Validated before insert; never rendered back as HTML |
 | `registrations.rules_version` | `text not null` | Proof of which rules were accepted |
 | `registrations.status` | `text` enum `confirmed` / `cancelled`, default `confirmed` | Cancellation by organisers only |
-| `teams` | `id uuid pk, event_id text, name text, name_key text, invite_code_hash text unique, captain_registration_id uuid, member_count int, locked_at timestamptz null, created_at` | `unique(event_id, name_key)`; `name_key` is the normalised name. D1. |
 | `event_capacity` | `event_id text pk, capacity int not null, registered int not null default 0, check (registered <= capacity)` | Row exists only for events with a confirmed capacity |
-| `delivery_jobs.template` | `text not null` (`registration-confirmed`, `team-created`, `team-joined`) | Kind stays `email` / `sheets` |
-| Indexes | `registrations(event_id, created_at)`, `registrations(team_id)`, `teams(event_id)` | |
+| `delivery_jobs.template` | `text not null default 'registration-confirmed'` | Kind stays `email` / `sheets` |
+| Index | `registrations(event_id, created_at)` | |
+
+No team tables, team columns or team routes exist on this platform (D1).
 
 Concurrency:
 
 - **Capacity:** `UPDATE event_capacity SET registered = registered + 1 WHERE event_id = $1 AND registered < capacity RETURNING registered` inside the insert transaction. No row returned means `event_full`.
-- **Team size:** `SELECT ... FROM teams WHERE invite_code_hash = $1 FOR UPDATE`, check `member_count < max`, then increment in the same transaction.
 - **Duplicates:** the existing unique `(email, event_id)` constraint.
 
 Migrations: generated by drizzle-kit, reviewed by `ecc:database-reviewer`, applied with the **unpooled** Neon URL (`DATABASE_URL_UNPOOLED`), never edited after being applied. Renames use expand and contract.
@@ -410,7 +413,7 @@ Migrations: generated by drizzle-kit, reviewed by `ecc:database-reviewer`, appli
 ### 8.4 Database connection (Neon)
 
 - Runtime: node-postgres `Pool` against Neon's **pooled** endpoint (`-pooler` host), `max` 5, with the existing timeouts. This keeps interactive transactions, which the store needs.
-- On Vercel (D2): register the pool with `attachDatabasePool` from `@vercel/functions` so idle clients close before instance suspension.
+- On Vercel (D2): register the pool with `attachDatabasePool` from `@vercel/functions` so idle clients close before instance suspension (added in Phase 7 with that dependency).
 - TLS with certificate verification (existing behaviour, never disabled).
 
 ### 8.5 Distributed rate limiting
@@ -431,11 +434,9 @@ export interface RateLimiter {
 | --- | --- | --- |
 | `registration.ip` | client IP | 5 per minute, 30 per hour |
 | `registration.email` | email + event | 3 per hour |
-| `team-join.ip` | client IP | 10 per 10 minutes |
-| `team-join.invite` | invite code hash | 20 per hour |
 | `upload.registration` | registration ID | 10 per 10 minutes |
 
-- Client IP comes from the platform's trusted header (on Vercel, the platform-set forwarded header). Otherwise `TRUSTED_CLIENT_IP_HEADER` (existing), never from an untrusted header.
+- Client IP on Vercel: Vercel overwrites `x-forwarded-for` and sets `x-real-ip` at its edge, so set `TRUSTED_CLIENT_IP_HEADER=x-real-ip` in the Vercel environments (or use `ipAddress()` from `@vercel/functions` in Phase 7). Verify the header on a preview deployment before relying on it. Elsewhere, only a header that a trusted proxy overwrites. Never an arbitrary client-supplied header.
 
 ### 8.6 Turnstile
 
@@ -446,9 +447,13 @@ export interface RateLimiter {
 ### 8.7 Delivery (outbox)
 
 - The existing lease-based job claiming is kept. Jobs are created inside the registration transaction, so a committed registration always has its jobs.
-- `after()` attempts this registration's jobs right after the response. A cron sweeper retries failures: on Vercel Cron, every minute on Pro or every 5 minutes; on a container, an external scheduler with the bearer secret. Backoff is exponential with jitter, up to 8 attempts, then `failed_at` is set and the job is surfaced in logs.
-- **Brevo:** HTML plus a text part, verified sender domain (SPF, DKIM, DMARC). Templates live in code as typed functions with escaped interpolation. Three templates: `registration-confirmed`, `team-created` (includes invite code), `team-joined`.
-- **Sheets:** keep `valueInputOption=RAW` (values are never evaluated as formulas in Sheets). Add a mode, team and answers summary column. For CSV-export safety, prefix cells beginning with `= + - @` (or tab and carriage return) with an apostrophe. One tab, with organisers filtering by event (per-event tabs only if organisers ask).
+- `after()` attempts this registration's jobs right after the response; this is the primary path. **Vercel Cron is the recovery path** for jobs whose immediate attempt failed or whose function was interrupted:
+  - Vercel Cron sends an HTTP **GET** with `Authorization: Bearer $CRON_SECRET`. The existing `/api/internal/deliveries` handler accepts only **POST**, so Phase 7 adds a GET handler with the same bearer check (constant-time compare) and the same bounded batch.
+  - Cron frequency depends on the Vercel plan (Hobby allows daily schedules only; Pro allows per-minute). The `vercel.json` schedule is set in Phase 9 once the plan is known. The design stays correct at any frequency because `after()` handles the normal path.
+  - On the Docker fallback, an external scheduler calls the same endpoint with the bearer secret.
+- Backoff is exponential with jitter, up to 8 attempts, then `failed_at` is set and the job is surfaced in logs.
+- **Brevo:** HTML plus a text part, verified sender domain (SPF, DKIM, DMARC). Templates live in code as typed functions with escaped interpolation. One template in v1: `registration-confirmed`.
+- **Sheets:** keep `valueInputOption=RAW` (values are never evaluated as formulas in Sheets). Add an answers-summary column. For CSV-export safety, prefix cells beginning with `= + - @` (or tab and carriage return) with an apostrophe. One tab, with organisers filtering by event (per-event tabs only if organisers ask).
 
 ### 8.8 Uploads (S3)
 
@@ -458,7 +463,7 @@ Existing design kept: bearer upload capability (HMAC) returned only in the recei
 
 - India's DPDP Act 2023 applies: a notice at collection, specific consent, purpose limitation, a retention limit, and a grievance contact. The privacy contact and retention period are **pending facts**, and registration cannot open until they are confirmed (the existing gate is kept).
 - Data minimisation: core fields only, plus confirmed per-event questions. No phone number, date of birth or ID document unless an organiser confirms the need.
-- Retention: `scripts/purge-registrations.ts` deletes registrations, teams, uploads and their S3 objects after the confirmed retention period. Sheets rows are cleared by the organiser runbook.
+- Retention: `scripts/purge-registrations.ts` deletes registrations, uploads and their S3 objects after the confirmed retention period. Sheets rows are cleared by the organiser runbook.
 - No personal data in analytics, logs, URLs or error messages (existing rule, kept).
 
 ## 9. Analytics (PostHog)
@@ -488,8 +493,9 @@ Existing design kept: bearer upload capability (HMAC) returned only in the recei
 | --- | --- |
 | Bot or spam registrations | Turnstile (server-verified, action and hostname bound), distributed rate limits, idempotency |
 | Duplicate or replay submissions | Idempotency-Key plus request hash (existing), unique `(email, event)` |
-| Account or email enumeration | No lookup endpoint (existing), generic 409 and `invite_invalid` messages |
-| Invite-code brute force | 10-character Crockford base32 code (50 bits), stored as an HMAC, rate-limited per IP and per code, team lock option |
+| Account or email enumeration | No lookup endpoint (existing), generic 409 messages |
+| Malicious or spoofed HackNSUT link | The external URL is rendered only from a confirmed `Fact`, validated as `https:` with no credentials (existing `approvedHacknsutUrl` rule), and opened with `rel="noopener noreferrer"` |
+| Paid event opened without payments | Schema and policy check: an `individual` policy requires a fee confirmed free (D8) |
 | CSRF | Same-origin `Origin` check (existing), JSON-only content type, no cookie-based auth |
 | XSS | React escaping; `dangerouslySetInnerHTML` only for JSON-LD serialised with `<` escaped; CSP (§10.3); answers never rendered as HTML |
 | Malicious uploads | Presigned POST conditions, PDF signature check, private bucket, never served publicly from our origin |
@@ -524,7 +530,7 @@ object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; 
 
 ## 11. Configuration
 
-New and changed environment variables (added to `.env.example` in Phase 1; all server-only unless prefixed):
+New and changed environment variables (documented in `.env.example` in Phase 1, consumed from Phase 7; all server-only unless prefixed). On Vercel, secrets are stored as **Sensitive** environment variables, scoped separately to Preview and Production. Preview uses Turnstile test keys, a Neon branch and a separate Sheet tab. Secrets are never prefixed `NEXT_PUBLIC_`.
 
 | Variable | Purpose |
 | --- | --- |
@@ -537,15 +543,19 @@ New and changed environment variables (added to `.env.example` in Phase 1; all s
 
 `lib/server/config.ts` remains the single Zod-validated reader. `npm run check:launch` (existing) is extended to the new variables and reports names only, never values.
 
-## 12. Deployment topology (D2)
+## 12. Deployment topology (D2: Vercel primary, Docker fallback)
 
-| | Vercel (recommended) | Node container (existing Dockerfile) |
+Nothing is deployed and no production credentials are configured until Phase 9. The Dockerfile stays maintained as a fallback. When deploying to Vercel, the project excludes `legacy/`, `HackNSUT-Website-main/` and the planning screenshots from the upload with a `.vercelignore` (added in Phase 9).
+
+| | Vercel (selected) | Node container (existing Dockerfile, fallback) |
 | --- | --- | --- |
 | Compute | Fluid compute functions, Node runtime | `output: 'standalone'` behind a reverse proxy or CDN |
 | Static and 3D assets | Vercel CDN, immutable cache headers | CDN in front of the container required for 3D assets |
-| Cron | Vercel Cron to `/api/internal/deliveries` | External scheduler with bearer secret |
-| DB pool | `attachDatabasePool` | Long-lived pool |
-| Client IP | Platform header | `TRUSTED_CLIENT_IP_HEADER` from the trusted proxy |
+| Delivery | `after()` immediately; Vercel Cron (GET + bearer) as recovery, frequency per plan | `after()`; external scheduler with bearer secret |
+| DB pool | Neon pooled URL + `attachDatabasePool` | Long-lived pool |
+| Rate limiting | Upstash Redis via Vercel Marketplace (env vars injected per environment) | Upstash Redis |
+| Client IP | `x-real-ip` set by Vercel's edge (verify on preview) | `TRUSTED_CLIENT_IP_HEADER` from the trusted proxy |
+| Headers and CSP | `next.config.ts` `headers()` (applied by Vercel) | Same |
 | Previews | Per-branch preview deployments with preview env (Turnstile test keys, Neon branch) | Manual |
 
 Environments: local (PGlite or a local Postgres, Turnstile test keys), preview (Neon branch, test keys, Brevo sandbox or allowlisted recipients, a separate Sheet tab), production.
@@ -599,7 +609,7 @@ Keep `strict: true` and add in Phase 1 (fixing any fallout in the same phase):
 | Other modules | kebab-case `.ts` | `rate-limit.ts`, `planet-material.ts` |
 | Hooks | `use-*.ts` exporting `useCamelCase` | `use-motion-paused.ts` |
 | Types and interfaces | PascalCase, no `I` prefix | `FestivalEvent` |
-| Constants | `SCREAMING_SNAKE_CASE` for true constants | `MAX_TEAM_NAME_LENGTH` |
+| Constants | `SCREAMING_SNAKE_CASE` for true constants | `MAX_UPLOAD_BYTES` |
 | Zod schemas | camelCase + `Schema` suffix for new code | `registrationRequestSchema` |
 | CSS tokens | kebab-case custom properties | `--color-action` |
 | Analytics events | snake_case past tense | `registration_succeeded` |
@@ -615,8 +625,8 @@ Keep `strict: true` and add in Phase 1 (fixing any fallout in the same phase):
 
 | Layer | Tool | Covers |
 | --- | --- | --- |
-| Unit | `node:test` + `tsx` | Content schema, `Fact` helpers, `isRegistrationOpen`, `selectTier`, flight path maths, palette parity, rate-limit adapter, contract parsing, invite codes, CSV neutralisation |
-| Server integration | `node:test` + PGlite (existing) | Migrations, idempotency, conflicts, capacity and team concurrency, outbox lease and retry, upload completion |
+| Unit | `node:test` + `tsx` | Content schema, `Fact` helpers, `isRegistrationOpen`, `selectTier`, flight path maths, palette parity, rate-limit adapter, contract parsing, CSV neutralisation |
+| Server integration | `node:test` + PGlite (existing) | Migrations, idempotency, conflicts, capacity concurrency, outbox lease and retry, upload completion |
 | Browser E2E | Playwright (existing config) | Navigation, day rail (pointer and keyboard), tiers via `?scene=`, reduced motion, registration flows with Turnstile test keys, error and empty states |
 | Accessibility | `@axe-core/playwright` (existing) + manual | Every route, each tier |
 | Visual | Playwright screenshots, static tier, 375 / 768 / 1440 / 1920 | Layout regressions (WebGL frames are smoke-tested by pixel sampling, not snapshotted) |

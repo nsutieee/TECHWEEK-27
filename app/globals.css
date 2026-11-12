@@ -1,8 +1,7 @@
 /* Hallmark · theme: custom Galactic Expedition (by request) · genre: atmospheric · shape: event expedition · nav: brand and routes · footer: identity and credits · hero: cinematic left stage · posture: restrained · surface: absolute · built: TechWeek 27 · redesign: full */
 /* critique: the event identity and real material lead; decorative labels and mixed heading emphasis are removed. */
-@import './fonts.css';
-@import './tokens.css';
 @import 'tailwindcss';
+@import './tokens.css';
 
 * { box-sizing: border-box; }
 html, body { margin: 0; overflow-x: clip; }
@@ -323,4 +322,31 @@ body:has(dialog[open]) { overflow-y: hidden; }
 .launch-remaining { font-family: var(--font-data); color: var(--color-gold); font-variant-numeric: tabular-nums; }
 @media (max-width: 700px) {
   .registration-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+}
+
+/* Phase 1 route skeletons (days, events, schedule, HackNSUT, per-event registration). Semantic structure on the
+   incumbent tokens; the Phase 2 design system replaces these rules. */
+.page-frame-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); padding-block: var(--space-4); }
+.page-frame-nav, .page-frame-days, .day-pager { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; }
+.page-frame-nav a, .page-frame-days a, .day-pager a { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; font-size: 14px; }
+.page-frame-nav a[aria-current="page"] { color: var(--color-action); }
+.page-frame { display: grid; gap: var(--space-5); padding-block: var(--space-5) var(--space-section); }
+.page-frame h1 { font-family: var(--font-display); font-size: var(--type-heading); font-weight: 700; line-height: 1.05; }
+.page-frame h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.page-frame a:not(.button) { color: var(--color-action); }
+.page-intro { display: grid; gap: var(--space-2); max-width: 68ch; }
+.title-subline { display: block; font-family: var(--font-body); font-size: .45em; font-weight: 400; color: var(--color-text-muted); }
+.fact-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); margin: 0; }
+.fact-list dt { color: var(--color-text-muted); }
+.fact-list dd { margin: 0; color: var(--color-text); }
+.pending-fact { color: var(--color-state-pending); }
+.empty-state { color: var(--color-text-muted); }
+.content-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.content-list li { padding-block: var(--space-2); border-bottom: 1px solid var(--color-line); }
+.schedule-day { display: grid; gap: var(--space-2); }
+.day-index { font-family: var(--font-data); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.page-frame-footer { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-top: 1px solid var(--color-line); }
+@media (max-width: 700px) {
+  .fact-list { grid-template-columns: minmax(0, 1fr); }
+  .fact-list dd + dt { margin-top: var(--space-2); }
 }

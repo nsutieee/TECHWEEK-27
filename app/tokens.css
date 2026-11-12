@@ -1,4 +1,17 @@
-:root {
+/*
+  TechWeek '27 design tokens. Source of truth for values; rules live in docs/DESIGN_SYSTEM.md.
+
+  - `@theme static` registers colours, fonts, eases and breakpoints with Tailwind CSS 4 (so utilities such as
+    `bg-surface` and `text-muted` exist) and emits every variable on :root, so plain CSS `var()` references
+    always resolve.
+  - Tailwind's default colour palette is removed (`--color-*: initial`): only these colours can be used.
+  - app/opengraph-image.tsx parses `--color-space|paper|gold|purple|muted: <literal>;` from this file.
+    Keep those five as literal hex declarations.
+*/
+@theme static {
+  --color-*: initial;
+
+  /* Incumbent palette (values unchanged from the pre-'27 build; existing CSS references these names). */
   --color-space: #080b17;
   --color-deep: #050712;
   --color-surface: #101321;
@@ -23,9 +36,74 @@
   --color-planet-rim: #d9c6f380;
   --color-planet-deep: #060812;
   --color-radar-sweep: #b49bdf38;
-  --font-body: 'DM Sans', Arial, sans-serif;
-  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-data: 'Space Mono', monospace;
+
+  /* Primitive scales (DESIGN_SYSTEM §3.1). */
+  --color-navy-950: #04060f;
+  --color-navy-900: #080b17;
+  --color-navy-850: #0c1022;
+  --color-navy-800: #101321;
+  --color-navy-700: #171a2b;
+  --color-navy-600: #23283f;
+  --color-navy-500: #343a58;
+  --color-purple-100: #ece4f8;
+  --color-purple-200: #ddd0f3;
+  --color-purple-300: #c9b5ea;
+  --color-purple-400: #b49bdf;
+  --color-purple-500: #9277c9;
+  --color-purple-600: #6f55a8;
+  --color-purple-700: #4e3a80;
+  --color-purple-800: #33255a;
+  --color-gold-100: #f8ead0;
+  --color-gold-200: #f4d9ac;
+  --color-gold-300: #e8c68b;
+  --color-gold-400: #d9a85f;
+  --color-gold-500: #c08a3e;
+  --color-gold-600: #94672a;
+  --color-control-line: #7d7690;
+  --color-success: #9fd8b5;
+  --color-danger: #f2a7a0;
+
+  /* Planet accents: only on each planet's own elements; gold stays the single action colour. */
+  --color-planet-origin: #9277c9;
+  --color-planet-nexus: #7b8fd6;
+  --color-planet-forge: #d9a85f;
+  --color-planet-aurora: #c9b5ea;
+  --color-planet-zenith: #f4d9ac;
+
+  /* Semantic tokens (DESIGN_SYSTEM §3.2). Components use these. */
+  --color-bg: var(--color-navy-900);
+  --color-bg-deep: var(--color-navy-950);
+  --color-surface-raised: var(--color-navy-700);
+  --color-surface-hover: var(--color-navy-600);
+  --color-text: var(--color-paper);
+  --color-text-muted: var(--color-muted);
+  --color-text-subtle: var(--color-soft);
+  --color-action: var(--color-gold-300);
+  --color-action-hover: var(--color-gold-200);
+  --color-action-text: var(--color-navy-900);
+  --color-focus: var(--color-gold-300);
+  --color-accent: var(--color-purple-400);
+  --color-line-control: var(--color-control-line);
+  --color-scrim: var(--color-scene-shade);
+  --color-state-success: var(--color-success);
+  --color-state-danger: var(--color-danger);
+  --color-state-pending: var(--color-muted);
+
+  /* Typefaces (D4). Face variables are set on <html> by next/font/local in app/fonts.ts. */
+  --font-body: var(--font-face-body, 'DM Sans'), 'Noto Sans Devanagari', 'Nirmala UI', Arial, sans-serif;
+  --font-display: var(--font-face-display, 'Barlow Condensed'), 'Arial Narrow', sans-serif;
+  --font-data: var(--font-face-data, 'Space Mono'), monospace;
+
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --ease-cinematic: cubic-bezier(.65, 0, .35, 1);
+
+  --breakpoint-xs: 23.125rem;
+}
+
+/* Non-theme tokens: type scale, spacing, layout, motion durations, layers and textures. */
+:root {
   --type-hero: clamp(5rem, 9.1vw, 8rem);
   --type-heading: clamp(2.5rem, 4.7vw, 4.25rem);
   --type-body: 1rem;
@@ -40,10 +118,15 @@
   --container: 1280px;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --header-height: 96px;
-  --ease-out: cubic-bezier(.23, 1, .32, 1);
-  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --duration-press: 160ms;
   --duration-fast: 150ms;
   --duration-ui: 200ms;
+  --duration-menu-in: 220ms;
+  --duration-menu-out: 160ms;
+  --duration-dialog-in: 240ms;
+  --duration-dialog-out: 180ms;
+  --duration-route: 200ms;
+  --duration-canvas-fade: 700ms;
   --layer-header: 20;
   --layer-controls: 30;
   --texture-neptune: url('/textures/neptune.jpg');

@@ -44,7 +44,8 @@ export function createStore(database: PgDatabase<PgQueryResultHKT, typeof schema
           const [updated] = await tx.update(schema.deliveryJobs).set({
             leaseUntil: new Date(now.getTime() + 5 * 60_000), leaseToken: randomUUID(), attempts: job.attempts + 1,
           }).where(eq(schema.deliveryJobs.id, job.id)).returning();
-          claimed.push(updated);
+          // The row is locked by this transaction, so the update always returns it; guard for the type system.
+          if (updated) claimed.push(updated);
         }
         return claimed;
       });

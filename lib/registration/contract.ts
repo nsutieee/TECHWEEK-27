@@ -11,7 +11,8 @@ export const registrationSchema = z.object({
 }).strict();
 export type RegistrationInput = z.infer<typeof registrationSchema>;
 export type RegistrationData = Omit<RegistrationInput, 'turnstileToken'>;
-export type RegistrationReceipt = { id: string; uploadToken?: string; uploadExpiresAt?: string };
+// Optional fields admit explicit undefined so the type matches what receiptSchema parses (exactOptionalPropertyTypes).
+export type RegistrationReceipt = { id: string; uploadToken?: string | undefined; uploadExpiresAt?: string | undefined };
 export type ApiErrorCode = 'closed' | 'invalid_request' | 'captcha_failed' | 'rate_limited' | 'conflict' | 'unavailable' | 'unauthorized';
 export type ApiFailure = { error: { code: ApiErrorCode; message: string; fields?: Record<string, string> } };
 export const receiptSchema = z.object({ id: z.uuid(), uploadToken: z.string().optional(), uploadExpiresAt: z.iso.datetime().optional() });

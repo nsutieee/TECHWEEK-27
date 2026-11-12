@@ -20,6 +20,12 @@ import { createUploadAccess } from '../../lib/server/upload-access';
 import { withDeadline } from '../../lib/server/deadline';
 import { siteConfig } from '../../lib/site-config';
 
+/** Fails the test with a clear message instead of an implicit undefined access (noUncheckedIndexedAccess). */
+function present<T>(value: T | undefined, label: string): T {
+  assert.ok(value !== undefined, `expected ${label}`);
+  return value;
+}
+
 const client = new PGlite();
 const database = drizzle(client, { schema });
 const store = createStore(database);
@@ -45,12 +51,13 @@ test('migration and repository save registration and both jobs atomically', asyn
   const records = await database.select().from(schema.registrations);
   const jobs = await database.select().from(schema.deliveryJobs);
   assert.equal(records.length, 1);
-  assert.equal(records[0].sheetRow, 2);
+  const record = present(records[0], 'one registration');
+  assert.equal(record.sheetRow, 2);
   assert.equal(jobs.length, 2);
   assert.deepEqual(jobs.map(job => job.kind).sort(), ['email', 'sheets']);
-  assert.equal(secretMatches(result.data.uploadToken!, records[0].uploadTokenHash), true);
-  assert.equal(secretMatches('wrong-token', records[0].uploadTokenHash), false);
-  assert.notEqual(records[0].uploadTokenHash, result.data.uploadToken);
+  assert.equal(secretMatches(present(result.data.uploadToken, 'upload token'), record.uploadTokenHash), true);
+  assert.equal(secretMatches('wrong-token', record.uploadTokenHash), false);
+  assert.notEqual(record.uploadTokenHash, result.data.uploadToken);
 });
 
 test('exact retries return the original receipt without reusing a consumed CAPTCHA', async () => {
@@ -117,10 +124,11 @@ test('active leases prevent concurrent claiming and stale workers cannot finish 
   assert.equal((await store.claimJobs(now)).length, 0);
   const reclaimed = await store.claimJobs(new Date(now.getTime() + 6 * 60_000));
   assert.equal(reclaimed.length, 2);
-  await store.finishJob(jobs[0], true);
-  const [stillLeased] = await database.select().from(schema.deliveryJobs).where(eq(schema.deliveryJobs.id, jobs[0].id));
-  assert.equal(stillLeased.completedAt, null);
-  assert.notEqual(stillLeased.leaseToken, jobs[0].leaseToken);
+  const firstJob = present(jobs[0], 'a claimed job');
+  await store.finishJob(firstJob, true);
+  const [stillLeased] = await database.select().from(schema.deliveryJobs).where(eq(schema.deliveryJobs.id, firstJob.id));
+  assert.equal(present(stillLeased, 'the reclaimed job').completedAt, null);
+  assert.notEqual(stillLeased?.leaseToken, firstJob.leaseToken);
 });
 
 test('failed jobs stop retrying after the fifth finished attempt', async () => {
@@ -160,7 +168,7 @@ test('provider payloads use deterministic RAW sheet rows and plain-text email', 
   const first = sheetUpdate(record, 'Test event', 'sheet-test', 'Registrations');
   assert.deepEqual(sheetUpdate(record, 'Test event', 'sheet-test', 'Registrations'), first);
   assert.match(first.url, /valueInputOption=RAW/);
-  assert.equal(first.body.values[0][6], '=1+1');
+  assert.equal(first.body.values[0]?.[6], '=1+1');
   let calls = 0;
   await sendConfirmation(record, 'Test event', { key: 'test-key', sender: 'events@example.test' }, async (_url, options) => {
     const body = JSON.parse(String(options?.body));

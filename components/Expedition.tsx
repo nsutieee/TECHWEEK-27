@@ -31,6 +31,7 @@ const worlds: World[] = [
   { name: 'NOVA', subtitle: 'Follow your curiosity into the unknown.', planet: 'neptune', field: 'EXPLORE & EXPERIMENT', description: 'Step out of the familiar. Get hands-on with new tools, test your instincts, and make something unexpected.', missions: [{ name: 'The Discovery Lab', type: 'Hands-on workshops', text: 'Learn through making. Workshop topics and participation details will be announced.' }, { name: 'Beyond the Brief', type: 'Technical challenges', text: 'Put your problem-solving instincts to work. Challenge formats and rules are coming soon.' }] },
   { name: 'APOGEE', subtitle: 'Leave your mark on a new world.', planet: 'mars', field: 'BUILD & BREAK THROUGH', description: 'Bring bold ideas down to earth. Build with your crew and show us what the future could look like.', missions: [{ name: 'HackNSUT', type: 'Flagship hackathon', text: 'Mission Control awaits. A dedicated experience for crews ready to turn an ambitious idea into a working prototype.' }, { name: 'The Final Frontier', type: 'Showcase & closing', text: 'Share what you made, celebrate your crew, and take the next step beyond the expedition.' }] },
 ];
+const firstWorld: World = worlds[0] ?? (() => { throw new Error('Expedition requires at least one destination.'); })();
 const faqs: ReadonlyArray<readonly [question: string, answer: string]> = [
   ['What is TechWeek ’27?', 'TechWeek is the flagship event of IEEE NSUT. The 2027 Space Odyssey concept brings learning, technical challenges, and community together as an interstellar expedition.'],
   ['When and where does the expedition begin?', 'TechWeek ’27 is being planned for 2027 at NSUT, New Delhi. Exact dates, venues, and the final programme will be announced here.'],
@@ -78,7 +79,7 @@ export default function Expedition({ registrationOpen = false }: { registrationO
   const menuButton = useRef<HTMLButtonElement>(null);
   const radar = useRef<HTMLDivElement>(null);
   const pendingDestination = useRef<string | null>(null);
-  const world = worlds[day];
+  const world = worlds[day] ?? firstWorld;
   useEffect(() => {
     try {
       const raw = localStorage.getItem('techweek-flight-plan');
@@ -104,7 +105,7 @@ export default function Expedition({ registrationOpen = false }: { registrationO
     if (!element) return;
     let visible = false;
     const sync = () => { element.dataset.active = String(visible && !document.hidden); };
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
+    const observer = new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? false; sync(); });
     observer.observe(element);
     document.addEventListener('visibilitychange', sync);
     return () => { observer.disconnect(); document.removeEventListener('visibilitychange', sync); };

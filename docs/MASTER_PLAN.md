@@ -1,6 +1,6 @@
 # TechWeek '27: Master Plan
 
-Status: Phase 0 (planning) complete, awaiting approval for Phase 1.
+Status: Phase 0 approved (2026-11-12). Decisions D1 to D8 recorded in §7. Phase 1 (Foundation) in progress.
 Date: 2026-11-12
 Owner: principal architect / creative director (AI), approved by the project lead.
 
@@ -30,8 +30,8 @@ These are not open for reinterpretation. Changing any of them requires the proje
 2. Cinematic, scroll-driven galaxy exploration with direct day navigation.
 3. Five festival days, represented by five distinct planets.
 4. Working planet names: **Origin, Nexus, Forge, Aurora, Zenith** (Day 1 to Day 5, in that order).
-5. Event-first registration: a visitor picks an event, then registers for that event.
-6. HackNSUT: Mission Control, a 24-hour hackathon.
+5. Event-first registration: a visitor picks an event, then registers for that event. This applies to TechWeek's own events, through the existing backend, once each event's rules and activation are approved.
+6. HackNSUT: Mission Control, a 24-hour hackathon. **Registration happens on a separate HackNSUT website** (D1). This site carries an informational `/hacknsut` page and links out once the real URL is confirmed.
 7. Desktop is cinematic; mobile stays fast and accessible.
 8. Visual direction: hybrid cinematic realism plus stylized futuristic UI.
 9. Palette: deep navy, purple, solar gold.
@@ -67,7 +67,7 @@ Carried over from the existing project brief (PRODUCT.md) and treated as locked:
 
 | Item | Decision | Reason |
 | --- | --- | --- |
-| Registration contract, service, store, outbox, providers | **Reuse and extend** | Tested, idempotent, and secure by design. Extend for the event catalog, per-event questions and (pending D1) teams. |
+| Registration contract, service, store, outbox, providers | **Reuse and extend** | Tested, idempotent, and secure by design. Extend for the event catalog and per-event questions. No team registration (D1). |
 | API routes | **Reuse**, remove `runtime` exports if Cache Components is adopted | Next 16 Cache Components rejects the `runtime` segment config |
 | `lib/server/rate-limit.ts` | **Replace** with a distributed limiter behind the same call site; keep in-memory as degraded fallback | The brief requires distributed rate limiting |
 | `lib/db/client.ts` | **Keep** node-postgres; point at the Neon pooled endpoint | Interactive transactions already work; minimal change |
@@ -80,6 +80,7 @@ Carried over from the existing project brief (PRODUCT.md) and treated as locked:
 | `DESIGN.md`, `PRODUCT.md`, `README.md` | **Rewrite in Phase 1** (not touched in Phase 0) | Impeccable rule: a redesign replaces the incumbent DESIGN.md rather than polishing it |
 | Older docs in `docs/` | **Keep** as historical record | They describe the previous build and its verification |
 | `legacy/` | **Never modify** | Verified archive |
+| `HackNSUT-Website-main/` (added 2026-11-12 after Phase 0) | **Preserve, never modify, exclude from this app's lint, typecheck and build** | An older Create React App HackNSUT site (React 17, JavaScript). HackNSUT registration is a separate website (D1); this folder is not part of the TechWeek application. |
 
 ## 4. Skill discovery results
 
@@ -150,9 +151,9 @@ Each decision is recorded with its rationale in ARCHITECTURE.md. In summary:
 | A5 | **WebGL2 renderer** for v1; WebGPU deferred | Broadest support and full Drei compatibility |
 | A6 | **Typed content model with `Fact<T>`** (confirmed or pending) | The compiler forces every UI to handle unknown dates, venues and rules |
 | A7 | **Event catalog lives in versioned TypeScript content**; the database stores registrations only | Reviewable in PRs; no admin UI needed (YAGNI). Organisers work in the Google Sheet. |
-| A8 | **Registration contract becomes a discriminated union** by event registration mode | Individual and team flows share one endpoint, idempotency and outbox |
-| A9 | **Distributed rate limit via Upstash Redis** (sliding window), degrading to the in-memory limiter | Works on any host; never puts abuse load on Postgres |
-| A10 | **Outbox delivery triggered immediately with `after()`**, plus a cron sweeper for retries | Fast confirmation emails without losing at-least-once delivery |
+| A8 | **Registration is driven by each event's `RegistrationPolicy`** (a discriminated union). v1 supports `individual` only; HackNSUT is `external` (D1). | One endpoint, idempotency and outbox; no team schema |
+| A9 | **Distributed rate limit via Upstash Redis** (sliding window), degrading to the in-memory limiter | Works on Vercel functions; never puts abuse load on Postgres |
+| A10 | **Outbox delivery triggered immediately with `after()`**, plus Vercel Cron recovery for retries | Fast confirmation emails without losing at-least-once delivery |
 | A11 | **Native scrolling, no smooth-scroll hijack, no snap by default** | Accessibility and trackpad and keyboard fidelity; direct navigation comes from the day rail |
 | A12 | **Dark-only theme, square shape system**, existing fonts retained (pending D4) | Continuity with the approved identity |
 
@@ -169,26 +170,27 @@ Nothing below may be invented. Each is modelled as `Fact<T>` and renders "To be 
 | Sponsors, partners | Pending (2023 sponsors must not be carried forward) |
 | Registration rules per event (eligibility, deadlines, fees, capacity, team size, required fields, uploads) | Pending |
 | HackNSUT: date, start time, tracks, prizes, team size, eligibility | Pending (only "24-hour hackathon" is confirmed) |
+| HackNSUT external registration URL | Pending. No domain or placeholder link may be shown. |
+| Event fees (free or paid, amounts) | Pending. Events are not assumed free. No pricing is displayed. |
+| Registration opening and closing dates | Pending. All activation gates stay closed. |
 | Privacy contact, retention period | Pending |
 | Public domain / production origin | Pending |
 | Organiser identity | IEEE NSUT (from existing brief) |
 | Festival year | 2027 |
 | Number of days | 5 (approved) |
 
-## 7. Open decisions
+## 7. Decision record (approved 2026-11-12)
 
-These change the architecture or the visual identity. Each has a recommended default, so planning can continue. Phase 1 starts with the project lead's answers.
-
-| ID | Decision | Recommended default | What it changes |
-| --- | --- | --- | --- |
-| D1 | **HackNSUT registration scope**: register teams on this site, or hand off to a separate HackNSUT site? | Build `/hacknsut` here with **team registration on this platform** (captain creates a team, members join with an invite code) | Adds `teams` table, team contract variants, invite-code security. With hand-off, the page links out and no team schema is built. |
-| D2 | **Hosting target**: Vercel or a Node container (existing Dockerfile)? | **Vercel** (Fluid compute, Cron, preview deploys, Neon and Upstash via Marketplace, CDN for 3D assets) | Cron mechanism, DB pool handling (`attachDatabasePool`), header and CSP location, trusted client-IP source |
-| D3 | **Participant accounts**: none, or sign-in with a dashboard? | **None.** Stateless event-first forms, emailed reference, organiser support for changes. | Accounts add auth, sessions, PII surface and a whole phase |
-| D4 | **Typefaces**: keep Barlow Condensed / DM Sans / Space Mono, or commission a new display face for '27? | **Keep** (licensed, local, already brand-associated) | Display voice of the whole site |
-| D5 | **Planet art source**: in-house procedural shaders plus licensed textures, or commissioned 3D artist assets? | **In-house**: procedural GLSL plus CC-licensed or generated textures, KTX2-compressed | Asset pipeline, timeline, licensing |
-| D6 | **Mobile 3D**: stills only, or a light WebGL hero on high-end phones? | **Stills only in v1**; revisit with field data | Mobile bundle size and test matrix |
-| D7 | **Hero planet = Origin (Day 1)**: the arrival planet is also the first world, so the journey starts where the hero ends | **Yes** | Hero and galaxy share one planet; the transition becomes continuous |
-| D8 | **Paid events**: do any events charge a fee? | **No payments in v1.** If fees exist, a separate payments phase is added. | A payment gateway, refunds and reconciliation are a separate system |
+| ID | Decision | Consequences for the build |
+| --- | --- | --- |
+| D1 | **HackNSUT registration happens on a separate website.** This site has an informational `/hacknsut` Mission Control page and links to the external site only once its real URL is supplied. | No team creation, captain or member invite flow, team API routes, `teams` or `team_members` tables, or cross-site auth or sync. The URL is a pending `Fact`: no domain and no placeholder link is shown until it is confirmed. `/register/hacknsut` redirects to `/hacknsut`, and HackNSUT can never enter the internal form. |
+| D2 | **Vercel is the primary platform** (preview + production). The Dockerfile is kept as a fallback. | Neon (pooled runtime URL, unpooled migration URL), Upstash Redis rate limiting, `after()` delivery plus Vercel Cron outbox recovery, `attachDatabasePool`, platform client-IP header, Vercel-scoped env vars and secrets, headers and CSP in `next.config.ts`, CDN caching for versioned 3D assets. Nothing is deployed and no production credentials are configured in Phase 1. |
+| D3 | **No mandatory participant accounts in v1.** | Event-first forms with the existing idempotency and receipt handling. |
+| D4 | **Keep Barlow Condensed, DM Sans and Space Mono.** | Existing local font files and OFL licences preserved. |
+| D5 | **In-house procedural shaders plus original or appropriately licensed textures.** | Documented provenance and optimisation strategy (ARCHITECTURE §6.7). |
+| D6 | **Mobile uses optimised static images, not WebGL, in v1.** | Lite tier is stills-only. |
+| D7 | **Origin (Day 1) is the Planet Arrival hero planet.** | Hero and galaxy share one planet. |
+| D8 | **Event fees are not confirmed.** Events are not assumed free. No payment gateway. | `fee` is a pending `Fact` on every event. All real registration activation gates stay closed. No pricing or opening dates are displayed. Paid events need a separately approved payments phase; until then an event with a confirmed fee cannot open online registration. |
 
 ## 8. Phase overview
 
@@ -196,8 +198,8 @@ Full detail, dependencies and exit criteria are in [DEVELOPMENT_ROADMAP.md](DEVE
 
 | Phase | Name | Depends on |
 | --- | --- | --- |
-| 0 | Discovery and planning (this set) | n/a |
-| 1 | Foundation: decisions, dependencies, config, tokens, content model, route skeletons | 0 + answers to D1 to D8 |
+| 0 | Discovery and planning (this set). **Approved.** | n/a |
+| 1 | Foundation: decisions, dependencies, config, tokens, content model, route skeletons | 0 + D1 to D8 (recorded) |
 | 2 | Design system and UI primitives | 1 |
 | 3 | 3D engine foundation and asset pipeline | 1 |
 | 4 | Planet Arrival hero | 2, 3 |
