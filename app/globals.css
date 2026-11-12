@@ -2,6 +2,10 @@
 /* critique: the event identity and real material lead; decorative labels and mixed heading emphasis are removed. */
 @import 'tailwindcss';
 @import './tokens.css';
+/* Build boundary: Tailwind auto-scans the project root. The separate HackNSUT website and the 2023 archive are not
+   part of this app, so their files must not generate utilities here. */
+@source not "../HackNSUT-Website-main";
+@source not "../legacy";
 
 * { box-sizing: border-box; }
 html, body { margin: 0; overflow-x: clip; }

@@ -5,7 +5,7 @@ import nextTypescript from 'eslint-config-next/typescript';
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
-  globalIgnores(['.next/**', 'legacy/**', '.hallmark/**', '.impeccable/**', '.firebase/**', 'next-env.d.ts']),
+  globalIgnores(['.next/**', 'legacy/**', '.hallmark/**', '.impeccable/**', '.firebase/**', 'next-env.d.ts','HackNSUT-Website-main/**']),
   {
     files: ['app/opengraph-image.tsx'],
     // ImageResponse renders embedded bytes, not browser next/image components.

@@ -551,7 +551,9 @@ New and changed environment variables (documented in `.env.example` in Phase 1, 
 
 ## 12. Deployment topology (D2: Vercel primary, Docker fallback)
 
-Nothing is deployed and no production credentials are configured until Phase 9. The Dockerfile stays maintained as a fallback. When deploying to Vercel, the project excludes `legacy/`, `HackNSUT-Website-main/` and the planning screenshots from the upload with a `.vercelignore` (added in Phase 9).
+Nothing is deployed and no production credentials are configured until Phase 9. The Dockerfile stays maintained as a fallback. `.vercelignore` and `.dockerignore` exclude `legacy/`, `HackNSUT-Website-main/` and local review artefacts (Phase 1).
+
+**TechWeek and HackNSUT are separate websites with independent build, lint, deployment, configuration and verification** (D1). The full boundary table is in `docs/DEPLOYMENT.md` § Two separate websites. Each is deployed from its own project root with its own environment and verified with its own scripts.
 
 | | Vercel (selected) | Node container (existing Dockerfile, fallback) |
 | --- | --- | --- |

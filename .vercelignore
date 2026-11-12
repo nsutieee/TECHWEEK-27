@@ -1,0 +1,10 @@
+# TechWeek '27 deployment boundary. These are not part of the TechWeek application.
+# The separate HackNSUT website (D1) is deployed and verified independently from its own project.
+HackNSUT-Website-main
+# Verified 2023 archive.
+legacy
+# Local design-review artefacts and screenshots.
+.hallmark
+.impeccable
+techweek-*.png
+*-reference.png

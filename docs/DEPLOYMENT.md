@@ -2,6 +2,28 @@
 
 The Node application, database migration and provider adapters are implemented. No remote account was changed. The default build is an honest preview: no published registration events and no live submissions. The old Firebase static-SPA configuration is preserved under `legacy/2023-deployment`; it cannot serve these API routes.
 
+## Two separate websites
+
+TechWeek '27 (this application) and the HackNSUT website are **independent projects** (decision D1). The HackNSUT source currently sits in `HackNSUT-Website-main/` inside this repository root, but it is not part of the TechWeek application:
+
+| Boundary | How TechWeek excludes HackNSUT |
+| --- | --- |
+| TypeScript | `tsconfig.json` `exclude` |
+| Lint | `eslint.config.ts` `globalIgnores` (see Phase 1 boundary patch) |
+| CSS build | `app/globals.css` `@source not "../HackNSUT-Website-main"` (Tailwind 4 otherwise scans it) |
+| Next.js build | Not imported by any route; not compiled |
+| Tests | Playwright runs `tests/` only; `node:test` runs named files only |
+| Docker | `.dockerignore` |
+| Vercel | `.vercelignore` |
+| Dependencies | HackNSUT has its own `package.json` and lockfile; no npm workspaces join them |
+
+Rules:
+
+- **Deploy each website separately**, from its own project root, with its own Vercel (or Firebase) project, environment variables, secrets and domain. Never deploy HackNSUT as part of TechWeek, and never share secrets between them.
+- **Verify each website independently.** TechWeek's gates are `npm run lint`, `typecheck`, `test:unit`, `test:server`, `test:browser` and `build` in this root. HackNSUT is verified from inside `HackNSUT-Website-main/` with its own scripts (`npm ci`, `npm run build`, `npm test`). A passing TechWeek check says nothing about HackNSUT, and the reverse.
+- **TechWeek links to HackNSUT only by URL.** The link appears on `/hacknsut` once the real URL is confirmed in `content/hacknsut.ts`. There is no shared code, authentication, database or synchronisation.
+- Changes to HackNSUT files are made in that project, never as a side effect of TechWeek work. The recommended long-term home for HackNSUT is its own repository.
+
 ## Configure the release
 
 Use Node 22. Copy `.env.example` into a local ignored environment file or your host's secret settings. Public settings are the site origin, Turnstile site key and optional PostHog project key/host. All database, AWS, Brevo, Google, capability and scheduler credentials are server-only. Never place real values in the example file, CI logs or source.
