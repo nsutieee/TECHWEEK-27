@@ -1,0 +1,57 @@
+{
+  "name": "techweek-27",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "start": "next start --hostname 0.0.0.0",
+    "build": "next build",
+    "lint": "eslint .",
+    "test": "npm run test:server && npm run test:browser",
+    "test:server": "node --conditions=react-server --import tsx --test tests/server/registration.test.ts",
+    "test:browser": "playwright test",
+    "db:generate": "node --env-file-if-exists=.env.local node_modules/drizzle-kit/bin.cjs generate",
+    "db:migrate": "node --env-file-if-exists=.env.local node_modules/drizzle-kit/bin.cjs migrate",
+    "check:launch": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/check-launch.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "fonts:download": "tsx scripts/download-fonts.ts"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.0"
+    },
+    "@typescript-eslint/typescript-estree": { "minimatch": "^11.0.1" }
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1167.0",
+    "@aws-sdk/s3-presigned-post": "^3.1167.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tailwindcss/postcss": "^4.0.0",
+    "drizzle-orm": "^0.45.4",
+    "google-auth-library": "^11.3.4",
+    "next": "^16.0.0",
+    "pg": "^8.23.1",
+    "posthog-js": "^1.447.12",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "server-only": "^0.0.1",
+    "tailwindcss": "^4.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@electric-sql/pglite": "^0.5.16",
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "puppeteer-core": "^25.17.0",
+    "tsx": "^4.23.15",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "hero": {
+    "path": "public/artwork/galactic-expedition.png",
+    "tool": "built-in imagegen",
+    "promptFile": "docs/artwork-prompt.txt",
+    "metadata": "Exact prompt embedded with Impeccable embed-prompt",
+    "sha256": "f3b83b01ecd3b270e03ecc54ce3b83257481ede35eb5168e60b544a98da83ada"
+  },
+  "originals": {
+    "origin": "User-supplied existing public folder",
+    "preserved": true,
+    "manifest": "lib/public-assets.ts",
+    "note": "Original logo/photo pixels and metadata left unchanged; origin recorded here instead of modifying supplied originals."
+  }
+}

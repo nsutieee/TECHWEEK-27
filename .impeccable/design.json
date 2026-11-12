@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-12T04:40:01.516993+00:00",
+  "title": "Design System: TechWeek 27",
+  "extensions": {
+    "colorMeta": {
+      "gold": {
+        "role": "primary",
+        "displayName": "Expedition Gold",
+        "tonalRamp": [
+          "oklch(15% 0.08512 80.909)",
+          "oklch(26% 0.08512 80.909)",
+          "oklch(38% 0.08512 80.909)",
+          "oklch(49% 0.08512 80.909)",
+          "oklch(61% 0.08512 80.909)",
+          "oklch(72% 0.08512 80.909)",
+          "oklch(84% 0.08512 80.909)",
+          "oklch(95% 0.08512 80.909)"
+        ]
+      },
+      "gold-hover": {
+        "role": "primary",
+        "displayName": "Lit Gold",
+        "tonalRamp": [
+          "oklch(15% 0.06582 80.353)",
+          "oklch(26% 0.06582 80.353)",
+          "oklch(38% 0.06582 80.353)",
+          "oklch(49% 0.06582 80.353)",
+          "oklch(61% 0.06582 80.353)",
+          "oklch(72% 0.06582 80.353)",
+          "oklch(84% 0.06582 80.353)",
+          "oklch(95% 0.06582 80.353)"
+        ]
+      },
+      "purple": {
+        "role": "secondary",
+        "displayName": "Planetary Purple",
+        "tonalRamp": [
+          "oklch(15% 0.09982 300.855)",
+          "oklch(26% 0.09982 300.855)",
+          "oklch(38% 0.09982 300.855)",
+          "oklch(49% 0.09982 300.855)",
+          "oklch(61% 0.09982 300.855)",
+          "oklch(72% 0.09982 300.855)",
+          "oklch(84% 0.09982 300.855)",
+          "oklch(95% 0.09982 300.855)"
+        ]
+      },
+      "space": {
+        "role": "neutral",
+        "displayName": "Space Navy",
+        "tonalRamp": [
+          "oklch(15% 0.02632 271.874)",
+          "oklch(26% 0.02632 271.874)",
+          "oklch(38% 0.02632 271.874)",
+          "oklch(49% 0.02632 271.874)",
+          "oklch(61% 0.02632 271.874)",
+          "oklch(72% 0.02632 271.874)",
+          "oklch(84% 0.02632 271.874)",
+          "oklch(95% 0.02632 271.874)"
+        ]
+      },
+      "deep": {
+        "role": "neutral",
+        "displayName": "Deep Space",
+        "tonalRamp": [
+          "oklch(15% 0.02559 272.301)",
+          "oklch(26% 0.02559 272.301)",
+          "oklch(38% 0.02559 272.301)",
+          "oklch(49% 0.02559 272.301)",
+          "oklch(61% 0.02559 272.301)",
+          "oklch(72% 0.02559 272.301)",
+          "oklch(84% 0.02559 272.301)",
+          "oklch(95% 0.02559 272.301)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Mission Surface",
+        "tonalRamp": [
+          "oklch(15% 0.02885 274.120)",
+          "oklch(26% 0.02885 274.120)",
+          "oklch(38% 0.02885 274.120)",
+          "oklch(49% 0.02885 274.120)",
+          "oklch(61% 0.02885 274.120)",
+          "oklch(72% 0.02885 274.120)",
+          "oklch(84% 0.02885 274.120)",
+          "oklch(95% 0.02885 274.120)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "tonalRamp": [
+          "oklch(15% 0.00862 84.573)",
+          "oklch(26% 0.00862 84.573)",
+          "oklch(38% 0.00862 84.573)",
+          "oklch(49% 0.00862 84.573)",
+          "oklch(61% 0.00862 84.573)",
+          "oklch(72% 0.00862 84.573)",
+          "oklch(84% 0.00862 84.573)",
+          "oklch(95% 0.00862 84.573)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Dusty Neutral",
+        "tonalRamp": [
+          "oklch(15% 0.02301 297.285)",
+          "oklch(26% 0.02301 297.285)",
+          "oklch(38% 0.02301 297.285)",
+          "oklch(49% 0.02301 297.285)",
+          "oklch(61% 0.02301 297.285)",
+          "oklch(72% 0.02301 297.285)",
+          "oklch(84% 0.02301 297.285)",
+          "oklch(95% 0.02301 297.285)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Orbit Lines",
+        "tonalRamp": [
+          "oklch(15% 0.03374 305.244 / 0.1608)",
+          "oklch(26% 0.03374 305.244 / 0.1608)",
+          "oklch(38% 0.03374 305.244 / 0.1608)",
+          "oklch(49% 0.03374 305.244 / 0.1608)",
+          "oklch(61% 0.03374 305.244 / 0.1608)",
+          "oklch(72% 0.03374 305.244 / 0.1608)",
+          "oklch(84% 0.03374 305.244 / 0.1608)",
+          "oklch(95% 0.03374 305.244 / 0.1608)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Orbit Lines",
+        "tonalRamp": [
+          "oklch(15% 0.03374 305.244 / 0.3608)",
+          "oklch(26% 0.03374 305.244 / 0.3608)",
+          "oklch(38% 0.03374 305.244 / 0.3608)",
+          "oklch(49% 0.03374 305.244 / 0.3608)",
+          "oklch(61% 0.03374 305.244 / 0.3608)",
+          "oklch(72% 0.03374 305.244 / 0.3608)",
+          "oklch(84% 0.03374 305.244 / 0.3608)",
+          "oklch(95% 0.03374 305.244 / 0.3608)"
+        ]
+      },
+      "gold-wash": {
+        "role": "primary",
+        "displayName": "Gold Wash",
+        "tonalRamp": [
+          "oklch(15% 0.08512 80.909 / 0.0784)",
+          "oklch(26% 0.08512 80.909 / 0.0784)",
+          "oklch(38% 0.08512 80.909 / 0.0784)",
+          "oklch(49% 0.08512 80.909 / 0.0784)",
+          "oklch(61% 0.08512 80.909 / 0.0784)",
+          "oklch(72% 0.08512 80.909 / 0.0784)",
+          "oklch(84% 0.08512 80.909 / 0.0784)",
+          "oklch(95% 0.08512 80.909 / 0.0784)"
+        ]
+      },
+      "purple-wash": {
+        "role": "secondary",
+        "displayName": "Purple Wash",
+        "tonalRamp": [
+          "oklch(15% 0.09982 300.855 / 0.0510)",
+          "oklch(26% 0.09982 300.855 / 0.0510)",
+          "oklch(38% 0.09982 300.855 / 0.0510)",
+          "oklch(49% 0.09982 300.855 / 0.0510)",
+          "oklch(61% 0.09982 300.855 / 0.0510)",
+          "oklch(72% 0.09982 300.855 / 0.0510)",
+          "oklch(84% 0.09982 300.855 / 0.0510)",
+          "oklch(95% 0.09982 300.855 / 0.0510)"
+        ]
+      },
+      "backdrop": {
+        "role": "neutral",
+        "displayName": "Dialog Backdrop",
+        "tonalRamp": [
+          "oklch(15% 0.02451 270.536 / 0.8510)",
+          "oklch(26% 0.02451 270.536 / 0.8510)",
+          "oklch(38% 0.02451 270.536 / 0.8510)",
+          "oklch(49% 0.02451 270.536 / 0.8510)",
+          "oklch(61% 0.02451 270.536 / 0.8510)",
+          "oklch(72% 0.02451 270.536 / 0.8510)",
+          "oklch(84% 0.02451 270.536 / 0.8510)",
+          "oklch(95% 0.02451 270.536 / 0.8510)"
+        ]
+      },
+      "scene-shade": {
+        "role": "neutral",
+        "displayName": "Scene Shade",
+        "tonalRamp": [
+          "oklch(15% 0.02632 271.874 / 0.5490)",
+          "oklch(26% 0.02632 271.874 / 0.5490)",
+          "oklch(38% 0.02632 271.874 / 0.5490)",
+          "oklch(49% 0.02632 271.874 / 0.5490)",
+          "oklch(61% 0.02632 271.874 / 0.5490)",
+          "oklch(72% 0.02632 271.874 / 0.5490)",
+          "oklch(84% 0.02632 271.874 / 0.5490)",
+          "oklch(95% 0.02632 271.874 / 0.5490)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "TechWeek event identity."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Ordinary section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Destination headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text and supporting paragraphs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Supporting interface copy."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Route numbers and time values."
+      }
+    },
+    "shadows": [
+      {
+        "name": "planet-illumination",
+        "value": "inset 4px 2px 8px var(--color-planet-rim), inset -25px -20px 45px var(--color-planet-deep)",
+        "purpose": "Sphere illumination only, not interface container elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.23, 1, .32, 1)",
+        "purpose": "Primary-button transform easing."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Primary-button transforms."
+      },
+      {
+        "name": "duration-ui",
+        "value": "200ms",
+        "purpose": "Primary-button background changes."
+      },
+      {
+        "name": "radar-scan",
+        "value": "24s linear infinite",
+        "purpose": "Pausable decorative rotation; removed under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "menu",
+        "value": "960px"
+      },
+      {
+        "name": "single-column",
+        "value": "700px"
+      },
+      {
+        "name": "narrow",
+        "value": "370px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gold action",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "Square primary action for exploration and modal actions.",
+      "html": "<button class=\"ds-gold\">Explore the expedition <svg width=\"20\" height=\"20\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z\"/></svg></button>",
+      "css": ".ds-gold{display:inline-flex;align-items:center;justify-content:space-between;gap:32px;min-height:54px;padding:16px 24px;border:0;border-radius:0;font:600 13px/1.4 var(--font-body);cursor:pointer;transition:background-color var(--duration-ui) ease,transform var(--duration-fast) var(--ease-out);background:var(--color-gold);color:var(--color-space)}.ds-gold:focus-visible{outline:2px solid var(--color-gold);outline-offset:6px;}.ds-gold:active{transform:scale(.98)}.ds-gold:focus-visible:active{transform:none}.ds-gold:disabled{opacity:1;background:var(--color-surface);color:var(--color-muted);cursor:not-allowed}@media(hover:hover) and (pointer:fine){.ds-gold:hover{background:var(--color-gold-hover);transform:translateY(-2px)}}@media(prefers-reduced-motion:reduce){.ds-gold{transition:none}.ds-gold:hover,.ds-gold:active{transform:none}}"
+    },
+    {
+      "name": "Text action",
+      "kind": "button",
+      "refersTo": "text-button",
+      "description": "Quiet secondary action with a gold icon.",
+      "html": "<button class=\"ds-text\">My flight plan (0) <svg width=\"20\" height=\"20\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z\"/></svg></button>",
+      "css": ".ds-text{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 0;border:0;background:none;color:var(--color-gold);font:400 12px var(--font-body);cursor:pointer}.ds-text:focus-visible{outline:2px solid var(--color-gold);outline-offset:6px;}.ds-text:active{color:var(--color-paper)}@media(hover:hover) and (pointer:fine){.ds-text:hover{color:var(--color-gold-hover)}}"
+    },
+    {
+      "name": "Boarding action",
+      "kind": "button",
+      "refersTo": "nav-boarding",
+      "description": "Outlined header action opening the boarding information.",
+      "html": "<button class=\"ds-boarding\">Get on board <svg width=\"20\" height=\"20\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z\"/></svg></button>",
+      "css": ".ds-boarding{display:inline-flex;align-items:center;gap:16px;min-height:44px;padding:12px 16px;border:1px solid var(--color-line-strong);border-radius:0;background:none;color:var(--color-paper);font:400 13px var(--font-body);cursor:pointer}.ds-boarding:focus-visible{outline:2px solid var(--color-gold);outline-offset:6px;}@media(hover:hover) and (pointer:fine){.ds-boarding:hover{background:var(--color-gold-wash)}}"
+    },
+    {
+      "name": "Navigation links",
+      "kind": "nav",
+      "description": "Plain, spacious desktop destination links; mobile source uses an explicit menu.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Expedition sections\"><a href=\"#expedition\">The expedition</a><a href=\"#missions\">Missions</a><a href=\"#gallery\">The archive</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:24px;align-items:center;color:var(--color-paper);font:400 13px var(--font-body)}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.ds-nav a:focus-visible{outline:2px solid var(--color-gold);outline-offset:6px;}@media(hover:hover) and (pointer:fine){.ds-nav a:hover{color:var(--color-gold-hover)}}"
+    },
+    {
+      "name": "Destination selector",
+      "kind": "custom",
+      "refersTo": "route-node",
+      "description": "Selected destination treatment; the shipped component supplies full keyboard tab behavior.",
+      "html": "<div class=\"ds-route-preview\"><button class=\"ds-route\" aria-pressed=\"true\"><span class=\"ds-node\">01</span><span><small>Day 01</small>IGNITION</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z\"/></svg></button></div>",
+      "css": ".ds-route-preview{background:var(--color-surface);padding:16px}.ds-route{display:flex;align-items:center;gap:16px;width:100%;min-height:44px;padding:20px 0;border:0;background:none;text-align:left;color:var(--color-paper);font:400 18px/1.3 var(--font-body);cursor:pointer}.ds-node{display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;border:1px solid var(--color-gold);border-radius:50%;color:var(--color-gold);font:400 11px var(--font-data)}.ds-route small{display:block;margin-bottom:4px;color:var(--color-muted);font-size:11px}.ds-route svg{margin-left:auto;color:var(--color-gold)}.ds-route:focus-visible{outline:2px solid var(--color-gold);outline-offset:6px;}@media(hover:hover) and (pointer:fine){.ds-route:hover{color:var(--color-gold)}}"
+    },
+    {
+      "name": "Mission dialog surface",
+      "kind": "custom",
+      "refersTo": "mission-dialog",
+      "description": "Static preview of the native modal surface, without framework-dependent opening behavior.",
+      "html": "<section class=\"ds-dialog\" aria-labelledby=\"ds-dialog-title\"><h2 id=\"ds-dialog-title\">Boarding opens soon</h2><p>Dates, the final programme, and registration details are on their way.</p></section>",
+      "css": ".ds-dialog{width:min(560px,100%);padding:40px;border:1px solid var(--color-line-strong);border-radius:0;background:var(--color-surface);color:var(--color-paper);font-family:var(--font-body)}.ds-dialog h2{margin:8px 0 24px;font-size:38px;font-weight:500;line-height:1.15;letter-spacing:-.025em}.ds-dialog p{margin:8px 0;color:var(--color-muted);font-size:14px;line-height:1.85}@media(max-width:700px){.ds-dialog{padding:28px 24px}.ds-dialog h2{font-size:34px}}"
+    },
+    {
+      "name": "Native FAQ",
+      "kind": "custom",
+      "description": "Disclosure with a plus that rotates into its open state.",
+      "html": "<details class=\"ds-faq\"><summary>Are registrations open?<svg class=\"ds-plus\" width=\"18\" height=\"18\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg></summary><p>Not yet. This is the expedition preview. Final registration details will be published once confirmed.</p></details>",
+      "css": ".ds-faq{font-family:var(--font-body);color:var(--color-paper)}.ds-faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px;padding:20px 0;font-size:14px;list-style:none;cursor:pointer}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary:focus-visible{outline:2px solid var(--color-gold);outline-offset:6px;}.ds-plus{flex-shrink:0;color:var(--color-gold)}.ds-faq[open] .ds-plus{transform:rotate(45deg)}.ds-faq p{padding:0 32px 24px 0;margin:0;color:var(--color-muted);font-size:13px;line-height:1.85}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Galactic Expedition",
+    "overview": "The user's navy, purple and gold Space Odyssey brief establishes an expansive space setting around the actual TechWeek identity. The original white/cyan logo remains intact; condensed event lettering, restrained interface surfaces and generous space keep the event readable inside the illustration.\n\nAuthentic supplied photographs connect the planetary setting to the student community. The generated hero is an illustration, while the archive remains recognisably photographic. This document records the implemented code-led system, reconciled with PRODUCT.md and the homepage direction contract. No concept-seed, QUALITY BAR card, approved raster composition or comp-fidelity validation exists.",
+    "keyCharacteristics": [
+      "Original TechWeek branding in an atmospheric navy setting.",
+      "Gold actions and purple planetary material.",
+      "Condensed event display paired with clear sans-serif reading text.",
+      "Flat interface surfaces alongside circular planets, orbits and radar.",
+      "Native scrolling and accessible, restrained interactions."
+    ],
+    "rules": [
+      {
+        "name": "The Identity Rule",
+        "body": "Keep the supplied white/cyan logo artwork intact; the interface palette does not recolour it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Event Name Rule",
+        "body": "Preserve the actual event name as the substantive heading, including HackNSUT, instead of substituting scenic copy for identity.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tonal Surface Rule",
+        "body": "Separate interface surfaces through navy tones, spacing and restrained lines; reserve illuminated shading for planetary material.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** preserve the original TechWeek artwork and white/cyan logo.",
+      "**Do** use gold for clear actions, purple for planetary material and navy for interface surfaces.",
+      "**Do** keep actual event names prominent and preserve readable wrapping at narrow widths.",
+      "**Do** retain keyboard navigation, visible focus, native dialog behavior and reduced-motion support.",
+      "**Do** distinguish generated illustration, supplied archive photographs and simulator states, preserving available credits."
+    ],
+    "donts": [
+      "**Don't** replace the original logo with recoloured or generated branding.",
+      "**Don't** introduce gradient headlines, mixed serif emphasis or repeated faux cockpit labels as a system convention.",
+      "**Don't** turn planetary shading into a general card-shadow treatment.",
+      "**Don't** present an unconfirmed schedule, hackathon duration, registration or live countdown as established fact.",
+      "**Don't** claim approved-raster fidelity or a completed comp-led workflow for this code-led implementation."
+    ]
+  }
+}

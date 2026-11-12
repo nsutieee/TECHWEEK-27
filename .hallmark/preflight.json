@@ -1,0 +1,56 @@
+{
+  "project": "TechWeek 27",
+  "scope": "Existing homepage redesign",
+  "brand": {
+    "logo": "public/android-chrome-512x512.png",
+    "preserved": "Original white/cyan image; not regenerated"
+  },
+  "authority": [
+    "PRODUCT.md",
+    "DESIGN.md",
+    "docs/design/homepage.md"
+  ],
+  "stack": {
+    "source": "package.json",
+    "framework": "Next.js 16 / React 19",
+    "language": "strict TypeScript / TSX"
+  },
+  "preserved": [
+    "section IDs and navigation",
+    "mission tabs",
+    "saved flight plan",
+    "native dialogs",
+    "FAQ disclosures",
+    "launch simulator",
+    "original public assets"
+  ],
+  "introduced": [
+    "public/artwork/galactic-expedition.png",
+    "app/tokens.css",
+    "components/ExpeditionGallery.tsx",
+    "lib/public-assets.ts",
+    "tests/visual-contract.spec.ts"
+  ],
+  "unknown": [
+    "event dates",
+    "confirmed programme",
+    "registration requirements",
+    "speakers",
+    "sponsors",
+    "HackNSUT external URL"
+  ],
+  "references": [
+    {
+      "path": "components/Brand.tsx",
+      "fact": "Original logo path"
+    },
+    {
+      "path": "app/globals.css",
+      "fact": "Committed visual implementation"
+    },
+    {
+      "path": "lib/public-assets.ts",
+      "fact": "Inspected photo selection and credits"
+    }
+  ]
+}

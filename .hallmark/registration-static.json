@@ -1,0 +1,52 @@
+﻿{
+  "summary": {
+    "fails": 1,
+    "reflex": 0,
+    "warns": 3,
+    "waived": 0,
+    "rejected": 0,
+    "answered": 0,
+    "dismissed": 0,
+    "notes": 0,
+    "files": 8,
+    "render": "off"
+  },
+  "findings": [
+    {
+      "gate": "39a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "disabled via opacity alone on button:disabled",
+      "fix": "Three disabled channels: fill, ink and cursor, plus the disabled attribute"
+    },
+    {
+      "gate": "25",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 294,
+      "evidence": "measure 38ch on .registration-intro p (45-75ch range)",
+      "fix": "Set prose measure between 45 and 75ch; a one-sentence lede or caption from 28ch"
+    },
+    {
+      "gate": "29",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 181,
+      "evidence": "glass panel: backdrop-filter blur over a translucent black on dialog::backdrop",
+      "fix": "Solid or grained surface; elevation by lightness"
+    },
+    {
+      "gate": "49",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "components\\AnalyticsConsent.tsx",
+      "line": 42,
+      "evidence": "long clickable label \"Analytics preference: . Change\" without nowrap",
+      "fix": "Shorten the label or set nowrap"
+    }
+  ]
+}

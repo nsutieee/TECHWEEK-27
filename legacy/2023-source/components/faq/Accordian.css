@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+
+:root {
+  --div-primary-color: #0ae0e5;
+  --div-secondary-color: #09abfc;
+  --div-background-color: black;
+  --div-background2-color: #ffffff;
+
+  --div-headingtext-font: 'Orbitron', sans-serif;
+  --div-contenttext-font: 'Gugi', sans-serif;
+}
+
+.accordion {
+  max-width: 70%;
+  margin: 2rem auto 2rem;
+  border: 0.8px solid white;
+  border-radius: 5px;
+}
+
+.accordion-visible {
+  background-color: transparent;
+  color: var(--div-background2-color);
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 35px;
+  border: none;
+}
+
+
+.accordion-visible img {
+  width: 30px;
+  transform: rotate(0deg);
+  transition: transform 0.5s ease-in-out;
+}
+
+.accordion-visible img.active {
+  transform: rotate(-45deg)
+}
+
+.accordion-visible h2 {
+  font-size: 1.5rem;
+  font-family: var(--div-contenttext-font);
+  color: var(--div-background2-color);
+
+
+}
+
+
+.accordion-toggle {
+  height: auto;
+  overflow: auto;
+  opacity: 0;
+  transition:
+    opacity 0.5s ease-in-out,
+    height 0.5s 0.5s ease-in-out;
+  border-bottom-left-radius: 3px;
+  border-bottom-right-radius: 3px;
+}
+
+.animated {
+  /* padding: 22px; */
+  opacity: 1;
+  transition:
+    height 0.5s ease-in-out,
+    opacity 0.5s 0.5s ease-in-out;
+}
+
+.accordion-toggle p {
+  padding: 15px 35px;
+  pointer-events: none;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--div-primary-color);
+  font-family: var(--div-contenttext-font);
+}

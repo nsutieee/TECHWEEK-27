@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "fails": 0,
+    "reflex": 5,
+    "warns": 3,
+    "waived": 0,
+    "rejected": 0,
+    "answered": 0,
+    "dismissed": 0,
+    "notes": 2,
+    "files": 6,
+    "render": "ran"
+  },
+  "findings": [
+    {
+      "gate": "39b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "http://localhost:3000",
+      "line": 1,
+      "evidence": "[1440px] control height outside 44 to 52px: button 82px, button 82px",
+      "fix": "Marketing controls stand 44 to 52px; app UI 32 to 40px with a 44px hit target"
+    },
+    {
+      "gate": "44c",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "http://localhost:3000",
+      "line": 1,
+      "evidence": "[1440px] hero ends at 585px of a 900px screen",
+      "fix": "Fill the first screen with the visual or the headline, not with copy"
+    },
+    {
+      "gate": "75",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "http://localhost:3000",
+      "line": 1,
+      "evidence": "[1440px] text that strains the eye: small at 10px, small at 10px, span at 10px, span at 10px",
+      "fix": "Running text 12px or more (16px for body), functional text 11px or more, multi-line prose leaded 1.3 or more"
+    },
+    {
+      "gate": "79",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "http://localhost:3000",
+      "line": 1,
+      "evidence": "[1440px] 315px of nothing between the hero's last content (y 585) and the fold",
+      "fix": "Centre the content in the screen and grow the visual or the head (layout.md § 6); never fill it with copy"
+    },
+    {
+      "gate": "81",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "http://localhost:3000",
+      "line": 1,
+      "evidence": "[1440px] 2 empty pictures: div.world-visual 541x390, a gradient with nothing in it; div.radar-sweep 330x330, a gradient…",
+      "fix": "Put the picture in: the user's image, a library photograph (theme.mjs photos) or the product built at full fidelity; the wash is only a loading colour (imagery.md § 3)"
+    },
+    {
+      "gate": "29",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 179,
+      "evidence": "glass panel: backdrop-filter blur over a translucent black on dialog::backdrop",
+      "fix": "Solid or grained surface; elevation by lightness"
+    },
+    {
+      "gate": "F15",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "app\\globals.css",
+      "line": 1,
+      "evidence": "4 different column gaps across multi-column sections (2rem, 28px, 56px, 40px)",
+      "fix": "One column gap for every multi-column section"
+    },
+    {
+      "gate": "F19",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "http://localhost:3000",
+      "line": 1,
+      "evidence": "[1440px] 4 font weights in running use (400, 500, 600, 700)",
+      "fix": "Three weights at most, display and body together, picked as extremes"
+    },
+    {
+      "gate": "58",
+      "grade": "NOTE",
+      "tier": "floor",
+      "file": "http://localhost:3000",
+      "line": 1,
+      "evidence": "[1440px] 163 words on one screen (from y=4200)",
+      "fix": "One idea per screen: cut to about 80 words, make the section an object"
+    },
+    {
+      "gate": "58",
+      "grade": "NOTE",
+      "tier": "floor",
+      "file": "http://localhost:3000",
+      "line": 1,
+      "evidence": "[1440px] hero carries 3 text blocks before its actions",
+      "fix": "Headline, one sentence, actions; delete the rest"
+    }
+  ]
+}

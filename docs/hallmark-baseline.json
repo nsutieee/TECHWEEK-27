@@ -1,0 +1,2464 @@
+{
+  "summary": {
+    "fails": 139,
+    "reflex": 125,
+    "warns": 8,
+    "waived": 0,
+    "rejected": 0,
+    "answered": 0,
+    "dismissed": 0,
+    "notes": 0,
+    "files": 5,
+    "render": "off"
+  },
+  "findings": [
+    {
+      "gate": "19",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 150,
+      "evidence": "dash \"–\" in copy",
+      "fix": "A comma, a colon, a full stop or parentheses; never a dash"
+    },
+    {
+      "gate": "20",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 1,
+      "evidence": "no Hallmark stamp on the first non-empty line of any CSS",
+      "fix": "The stamp comment is line 1 of the CSS; only @charset may precede it"
+    },
+    {
+      "gate": "34",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "overflow-x: hidden on body:has(dialog[open]) (breaks sticky)",
+      "fix": "Use overflow-x: clip on both html and body, never hidden"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 165,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 171,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 181,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 184,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 186,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 191,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 192,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 193,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 194,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38i",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 196,
+      "evidence": "<em>/<i> inside <h2>",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 5,
+      "evidence": "font-family literal \"'DM Sans',Arial,sans-serif\" on body",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 5,
+      "evidence": "font-family literal \"Georgia,serif\" on h2 em",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 5,
+      "evidence": "colour literal #d6b2ff outside tokens (background on ::selection)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 5,
+      "evidence": "colour literal #090b18 outside tokens (color on ::selection)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 5,
+      "evidence": "font-family literal \"'Space Mono',monospace\" on .eyebrow,.section-kicker,.programme-note,.planet-caption,.scroll-cue,.l…",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 5,
+      "evidence": "colour literal #e8c68b70 outside tokens (box-shadow on .status-dot)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 6,
+      "evidence": "colour literal #080b17c9 outside tokens (background on .site-header)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 6,
+      "evidence": "font-family literal \"'Space Mono',monospace\" on .brand small",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 6,
+      "evidence": "colour literal #aaa8b3 outside tokens (color on .brand small)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 6,
+      "evidence": "colour literal #c2bfcd outside tokens (color on .main-nav)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 6,
+      "evidence": "colour literal #b29b7470 outside tokens (border on .nav-boarding)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #ddd6ff85 outside tokens (background-image on .starfield)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #ddd6ff70 outside tokens (background-image on .starfield)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #e8c68b90 outside tokens (background-image on .starfield)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #ddd6ff50 outside tokens (background-image on .starfield)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #53328a44 outside tokens (background on .hero-nebula)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #32244460 outside tokens (background on .hero-nebula)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #080b1750 outside tokens (background on .hero-nebula)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #30264d outside tokens (background on .planet)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #ffffff10 outside tokens (box-shadow on .planet)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #795bc02e outside tokens (box-shadow on .planet)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #1b143d25 outside tokens (background on .planet-shade)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #070912eb outside tokens (background on .planet-shade)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #d3bbff88 outside tokens (box-shadow on .planet-shade)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #b090ff44 outside tokens (box-shadow on .planet-shade)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #060812 outside tokens (box-shadow on .planet-shade)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #140d2c70 outside tokens (background on .hero-planet .planet-shade)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #080b17f0 outside tokens (background on .hero-planet .planet-shade)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #e7ceffa8 outside tokens (box-shadow on .hero-planet .planet-shade)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #ac8dfd90 outside tokens (box-shadow on .hero-planet .planet-shade)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #060812 outside tokens (box-shadow on .hero-planet .planet-shade)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #b497e52b outside tokens (border on .hero-orbit)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #b497e514 outside tokens (border-color on .orbit-two)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #a5a1b3 outside tokens (color on .edition)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "font-family literal \"'Barlow Condensed','Arial Narrow',I…\" on h1",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "font-family literal \"Georgia,serif\" on h1 .hero-italic",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #e2c995 outside tokens (background on h1 .hero-italic)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #d6b0ee outside tokens (background on h1 .hero-italic)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #a087d5 outside tokens (background on h1 .hero-italic)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #c1bbc9 outside tokens (color on .hero-description)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #191520 outside tokens (color on .button-gold)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #c2b6d34a outside tokens (border on .play-icon)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "font-family literal \"'Space Mono',monospace\" on .orbital-point",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #c6b6dd outside tokens (color on .orbital-point)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #e8c68b15 outside tokens (box-shadow on .orbital-point i)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #d1c4df outside tokens (color on .planet-caption)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #9a92a7 outside tokens (color on .planet-caption small)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #b8b1c4 outside tokens (color on .scroll-cue)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #898191 outside tokens (color on .hero-bottom-code)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #0e1020 outside tokens (background on .manifesto-strip)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "font-family literal \"'Barlow Condensed','Arial Narrow',s…\" on .manifesto-strip",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "colour literal #c4becf outside tokens (color on .manifesto-strip)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #a29baa outside tokens (color on .section-kicker)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #d9b98160 outside tokens (border-bottom on .inline-link)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "font-family literal \"'Space Mono',monospace\" on .expedition-principles>div>span",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #11102166 outside tokens (background on .missions-section)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #827d94 outside tokens (color on .route-tabs button)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #b7a4d440 outside tokens (border on .route-node)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #e8c68b13 outside tokens (background on .route-tabs button[aria-selec…)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #e8c68b80 outside tokens (border-color on .route-tabs button[aria-selec…)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #a09ba8 outside tokens (color on .route-tabs small)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #0c0e1c outside tokens (background on .destination-panel)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #68518e22 outside tokens (background on .world-visual)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #8862d21a outside tokens (box-shadow on .world-visual .planet)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #ffc59d66 outside tokens (box-shadow on .planet-mars .planet-shade)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #060812 outside tokens (box-shadow on .planet-mars .planet-shade)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #b7a4d430 outside tokens (border on .world-orbit)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #8f849e outside tokens (color on .world-coordinate)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "font-family literal \"'Barlow Condensed',sans-serif\" on .world-name",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #aaa0bc55 outside tokens (color on .world-name)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #8d859d outside tokens (color on .mission-list small)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "colour literal #8e849d outside tokens (color on .programme-note)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "colour literal #32204f44 outside tokens (background on .hack-section)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "font-family literal \"'Barlow Condensed',Impact,sans-serif\" on .hack-content h2",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "colour literal #b894ee30 outside tokens (border on .radar-ring)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "colour literal #b894ee22 outside tokens (border on .radar:after)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "colour literal #b894ee25 outside tokens (background on .radar-axis)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "colour literal #b894ee03 outside tokens (background on .radar-sweep)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "colour literal #b894ee15 outside tokens (background on .radar-sweep)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "colour literal #b894ee50 outside tokens (background on .radar-sweep)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "colour literal #e8c68b88 outside tokens (box-shadow on .radar-dot)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "colour literal #b4a7cb outside tokens (color on .radar-coord)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "colour literal #837792 outside tokens (color on .faq-number)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "colour literal #52316b55 outside tokens (background on .final-call)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "colour literal #b89be65c outside tokens (border on .final-orbit)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "colour literal #9e6cdb12 outside tokens (box-shadow on .final-orbit)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "colour literal #94899e outside tokens (color on .footer-bottom)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "colour literal #ad95c34d outside tokens (border on .mission-dialog)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "colour literal #10121f outside tokens (background on .mission-dialog)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "colour literal #0008 outside tokens (box-shadow on .mission-dialog)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "colour literal #03040dcc outside tokens (background on .mission-dialog::backdrop)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "colour literal #a59aad outside tokens (color on .modal-inner .small-note)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "colour literal #bfb5ca outside tokens (color on .briefing-list)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "font-family literal \"'Barlow Condensed',monospace\" on .timer b",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 12,
+      "evidence": "colour literal #f2d5a4 outside tokens (background on .button-gold:hover)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 12,
+      "evidence": "colour literal #e8c68b12 outside tokens (background on .nav-boarding:hover)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 12,
+      "evidence": "colour literal #f7deaf outside tokens (color on .text-button:hover,.inline-li…)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "font-family literal \"'Space Mono',monospace\" on .menu-toggle",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "colour literal #0d1020 outside tokens (background on .main-nav)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "colour literal #63408e44 outside tokens (background on .hero-nebula)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 19,
+      "evidence": "font-family literal \"'DM Sans',sans-serif\" on .ui-lab>h1",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 19,
+      "evidence": "colour literal #10121f outside tokens (background on .lab-surface)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 19,
+      "evidence": "colour literal #292a30 outside tokens (background on .lab-controls)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 19,
+      "evidence": "colour literal #676770 outside tokens (border on .lab-controls)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 19,
+      "evidence": "colour literal #eee outside tokens (background on .lab-controls button[aria-pre…)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 19,
+      "evidence": "colour literal #202026 outside tokens (color on .lab-controls button[aria-pre…)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 26,
+      "evidence": "colour literal #b395ef15 outside tokens (background-color on .text-button:active,.watch-li…)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 32,
+      "evidence": "colour literal #10121f outside tokens (background on .modal-close)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 39,
+      "evidence": "font-family literal \"'Space Mono',monospace\" on .motion-toggle",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 39,
+      "evidence": "colour literal #b5a6c8 outside tokens (color on .motion-toggle)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "54",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 181,
+      "evidence": "eyebrow \"A TECHWEEK EXPEDITION\" before <h2>",
+      "fix": "Cut it; the heading already says this (craft.md § 7 has twelve other openings)"
+    },
+    {
+      "gate": "54",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 184,
+      "evidence": "eyebrow \"04 / BEFORE YOU DEPART\" before <h2>",
+      "fix": "Cut it; the heading already says this (craft.md § 7 has twelve other openings)"
+    },
+    {
+      "gate": "54",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 186,
+      "evidence": "eyebrow \"YOUR NEXT CHAPTER IS OUT THERE.\" before <h2>",
+      "fix": "Cut it; the heading already says this (craft.md § 7 has twelve other openings)"
+    },
+    {
+      "gate": "54",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 191,
+      "evidence": "eyebrow \"BOARDING OPENS SOON\" before <h2>",
+      "fix": "Cut it; the heading already says this (craft.md § 7 has twelve other openings)"
+    },
+    {
+      "gate": "54",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\UiLab.tsx",
+      "line": 44,
+      "evidence": "eyebrow \"DEVELOPMENT ONLY / UI STRESS TE…\" before <h1>",
+      "fix": "Cut it; the heading already says this (craft.md § 7 has twelve other openings)"
+    },
+    {
+      "gate": "63",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 181,
+      "evidence": "decorative status dots (status-dot) repeated across the page",
+      "fix": "Delete them; a dot means live state, and only where it is one"
+    },
+    {
+      "gate": "63",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 188,
+      "evidence": "middle-dot meta string \"© 2027 IEEE NSUT · TechWeek NSUT, NEW DELHI, INDI…\"",
+      "fix": "Line breaks, columns or hairlines; one dot in a byline at most"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 5,
+      "evidence": ".eyebrow,.section-kicker,.programme-note,.planet-caption,.scroll-cue,.launch-status,.hero-bottom-code,.world-coordinate…",
+      "fix": "Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 6,
+      "evidence": ".brand small: letter-spaced tracked 0.3em at 7px in a label role",
+      "fix": "Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": ".hero-eyebrow: letter-spaced tracked 0.2em at 9px in a label role",
+      "fix": "Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": ".orbital-point: letter-spaced tracked 0.125em at 8px in a label role",
+      "fix": "Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": ".planet-caption: letter-spaced tracked 0.125em at 8px in a label role",
+      "fix": "Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": ".launch-status: letter-spaced tracked 0.125em at 8px in a label role",
+      "fix": "Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": ".section-kicker: letter-spaced tracked 0.16666666666666666em at 9px in a label role",
+      "fix": "Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": ".route-tabs small: letter-spaced tracked 0.15em at 8px in a label role",
+      "fix": "Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked"
+    },
+    {
+      "gate": "67",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": ".timer span: letter-spaced tracked 0.14285714285714285em at 7px in a label role",
+      "fix": "Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked"
+    },
+    {
+      "gate": "2b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "gradient text on h1 .hero-italic",
+      "fix": "Solid ink; weight or a display face. Guard: a single-hue ramp from two tokens with 40 and 41 passing"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 5,
+      "evidence": "gap: 11px (off the 4px scale) on .eyebrow",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 6,
+      "evidence": "padding: 15px (off the 4px scale) on .skip-link",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 6,
+      "evidence": "margin-left: 3px (off the 4px scale) on .brand-year",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 6,
+      "evidence": "gap: 30px (off the 4px scale) on .main-nav",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 6,
+      "evidence": "margin-left: 5px (off the 4px scale) on .nav-star",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 6,
+      "evidence": "padding: 13px 17px (off the 4px scale) on .nav-boarding",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "padding-top: 174px (off the 4px scale) on .hero-content",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "margin-left: 13px (off the 4px scale) on .edition",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "margin-top: 33px (off the 4px scale) on h1",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "margin-top: 29px (off the 4px scale) on .hero-actions",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "gap: 33px (off the 4px scale) on .button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "padding: 17px 23px (off the 4px scale) on .button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "padding: 10px 0 (off the 4px scale) on .watch-link",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "padding-left: 3px (off the 4px scale) on .play-icon",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "gap: 10px (off the 4px scale) on .orbital-point",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "gap: 14px (off the 4px scale) on .planet-caption",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "margin-left: 10px (off the 4px scale) on .launch-status b",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "margin: 0 6px (off the 4px scale) on .launch-divider",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "padding: 27px 4.5% (off the 4px scale) on .manifesto-strip",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "padding-bottom: 95px (off the 4px scale) on .intro",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "margin-top: 47px (off the 4px scale) on .intro-grid",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "margin-bottom: 15px (off the 4px scale) on .intro-copy>p:first-child",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "margin-top: 25px (off the 4px scale) on .inline-link",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "padding-bottom: 9px (off the 4px scale) on .inline-link",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "margin-top: 65px (off the 4px scale) on .expedition-principles",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "padding-top: 62px (off the 4px scale) on .missions-section",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "padding: 5px 0 (off the 4px scale) on .text-button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "padding-bottom: 6px (off the 4px scale) on .section-heading p",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "margin-top: 50px (off the 4px scale) on .route-tabs",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "gap: 14px (off the 4px scale) on .route-tabs button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "padding: 23px 3px 24px (off the 4px scale) on .route-tabs button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "margin-bottom: 6px (off the 4px scale) on .route-tabs small",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "padding: 40px 38px (off the 4px scale) on .world-details",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "margin-top: 21px (off the 4px scale) on .mission-list",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "padding: 14px 0 (off the 4px scale) on .mission-list button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "margin-bottom: 5px (off the 4px scale) on .mission-list small",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "padding-top: 47px (off the 4px scale) on .hack-section",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "padding-bottom: 65px (off the 4px scale) on .hack-section",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "gap: 30px (off the 4px scale) on .hack-content",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "padding-top: 45px (off the 4px scale) on .hack-content",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "margin: 22px 0 (off the 4px scale) on .hack-content h2",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "margin-top: 15px (off the 4px scale) on .hack-content h2>span",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "gap: 22px (off the 4px scale) on .hack-actions",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "margin-top: 29px (off the 4px scale) on .hack-actions",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "margin: 30px 0 20px (off the 4px scale) on .faq-section h2",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "gap: 18px (off the 4px scale) on .faq-list summary",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "padding: 18px 0 (off the 4px scale) on .faq-list summary",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "padding: 0 20px 24px 34px (off the 4px scale) on .faq-list details p",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "margin: 25px 0 35px (off the 4px scale) on .final-call h2",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "padding-top: 42px (off the 4px scale) on .site-footer",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "gap: 25px (off the 4px scale) on .footer-top",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "padding-bottom: 38px (off the 4px scale) on .footer-top",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "padding: 42px (off the 4px scale) on .modal-inner",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "margin-bottom: 25px (off the 4px scale) on .modal-emblem",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "margin: 15px 0 22px (off the 4px scale) on .modal-inner h2",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "margin: 14px 0 (off the 4px scale) on .modal-inner p",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "margin-top: 15px (off the 4px scale) on .modal-inner>.button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "padding-left: 18px (off the 4px scale) on .briefing-list",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "margin: 25px 0 (off the 4px scale) on .saved-list",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "margin: 25px 0 (off the 4px scale) on .timer",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "padding: 18px 6px (off the 4px scale) on .timer>div",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "gap: 25px (off the 4px scale) on .modal-actions",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "margin-top: 25px (off the 4px scale) on .modal-actions",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 13,
+      "evidence": "padding-top: 190px (off the 4px scale) on .hero-content",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 14,
+      "evidence": "padding-top: 175px (off the 4px scale) on .hero-content",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 14,
+      "evidence": "padding: 30px (off the 4px scale) on .world-details",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding: 22px 6% (off the 4px scale) on .main-nav",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "gap: 5px (off the 4px scale) on .main-nav",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding: 140px 6% 210px (off the 4px scale) on .hero-content",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "margin-top: 35px (off the 4px scale) on .hero-content h1",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "gap: 22px (off the 4px scale) on .hero-actions",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding: 16px 18px (off the 4px scale) on .hero-actions .button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "gap: 10px (off the 4px scale) on .hero-bottom",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "gap: 9px (off the 4px scale) on .launch-status",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding: 23px 6% (off the 4px scale) on .manifesto-strip",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding-top: 65px (off the 4px scale) on .intro",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "gap: 30px (off the 4px scale) on .intro-grid",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "margin-top: 30px (off the 4px scale) on .intro-grid",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "margin-top: 35px (off the 4px scale) on .expedition-principles",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding-top: 25px (off the 4px scale) on .expedition-principles",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "margin-top: 30px (off the 4px scale) on .section-heading",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "margin-top: 25px (off the 4px scale) on .route-tabs",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "gap: 10px (off the 4px scale) on .route-tabs",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding: 18px 0 (off the 4px scale) on .route-tabs button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "margin-top: 18px (off the 4px scale) on .destination-panel",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding: 27px (off the 4px scale) on .world-details",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding-top: 35px (off the 4px scale) on .hack-section",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding-bottom: 45px (off the 4px scale) on .hack-section",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "gap: 18px (off the 4px scale) on .hack-actions",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "margin: 10px auto 20px (off the 4px scale) on .radar",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "gap: 35px (off the 4px scale) on .faq-section",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "margin-top: 25px (off the 4px scale) on .faq-section h2",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding-left: 26px (off the 4px scale) on .faq-list details p",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding-bottom: 65px (off the 4px scale) on .final-call",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "gap: 25px (off the 4px scale) on .footer-top",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding-bottom: 27px (off the 4px scale) on .footer-top",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "gap: 10px (off the 4px scale) on .footer-bottom",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding: 32px 25px (off the 4px scale) on .modal-inner",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "gap: 17px (off the 4px scale) on .modal-actions",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "padding: 15px (off the 4px scale) on .modal-actions .button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 15,
+      "evidence": "margin-bottom: 17px (off the 4px scale) on .modal-emblem",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 16,
+      "evidence": "gap: 14px (off the 4px scale) on .hero-actions",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 16,
+      "evidence": "padding-top: 130px (off the 4px scale) on .hero-content",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 19,
+      "evidence": "padding: 40px 24px 130px (off the 4px scale) on .ui-lab",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 19,
+      "evidence": "padding: 5px (off the 4px scale) on .lab-controls",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 19,
+      "evidence": "padding: 11px 12px (off the 4px scale) on .lab-controls button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 28,
+      "evidence": "padding-top: calc(174px + env(safe-area-… (off the 4px scale) on .hero-content",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 31,
+      "evidence": "padding-bottom: calc(42px + env(safe-area-i… (off the 4px scale) on .modal-inner",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 32,
+      "evidence": "margin: -30px -30px 0 0 (off the 4px scale) on .modal-close",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 34,
+      "evidence": "padding-top: 9px (off the 4px scale) on .saved-list li>span",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 39,
+      "evidence": "margin: 25px auto 0 (off the 4px scale) on .motion-toggle",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 39,
+      "evidence": "gap: 14px (off the 4px scale) on .motion-toggle",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 49,
+      "evidence": "padding-top: calc(190px + env(safe-area-… (off the 4px scale) on .hero-content",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 50,
+      "evidence": "padding-top: calc(175px + env(safe-area-… (off the 4px scale) on .hero-content",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 58,
+      "evidence": "margin: -20px -13px 0 0 (off the 4px scale) on .modal-close",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 67,
+      "evidence": "padding-top: calc(130px + env(safe-area-… (off the 4px scale) on .hero-content",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 69,
+      "evidence": "row-gap: 14px (off the 4px scale) on .manifesto-strip",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 74,
+      "evidence": "padding: 6px (off the 4px scale) on .lab-controls button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "37",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "4 font families: dm sans, georgia, space mono, barlow condensed",
+      "fix": "Drop the extra family; three is the ceiling"
+    },
+    {
+      "gate": "38iii",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 5,
+      "evidence": "accented word inside a heading (h2 em)",
+      "fix": "Set the whole head one way: a line break, a second line at a second size, or the whole head in the accent. Guard: the theme names the coloured word as its signature and it appears once on the page, in the hero"
+    },
+    {
+      "gate": "38ii",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "italic display type on h1 .hero-italic",
+      "fix": "Roman headers; emphasis via weight or accent"
+    },
+    {
+      "gate": "38iii",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "accented word inside a heading (h1 .hero-italic)",
+      "fix": "Set the whole head one way: a line break, a second line at a second size, or the whole head in the accent. Guard: the theme names the coloured word as its signature and it appears once on the page, in the hero"
+    },
+    {
+      "gate": "38iii",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 9,
+      "evidence": "accented word inside a heading (.hack-content h2 em)",
+      "fix": "Set the whole head one way: a line break, a second line at a second size, or the whole head in the accent. Guard: the theme names the coloured word as its signature and it appears once on the page, in the hero"
+    },
+    {
+      "gate": "64",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 6,
+      "evidence": "monospace label voice on .brand small",
+      "fix": "Labels in the body face, a step smaller, sentence case; mono only for code and figures"
+    },
+    {
+      "gate": "29",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 7,
+      "evidence": "chromatic zero-offset glow (blur 55px) on .planet",
+      "fix": "Shadows carry offset and blur in a neutral; colour is not depth"
+    },
+    {
+      "gate": "29",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "chromatic zero-offset glow (blur 55px) on .world-visual .planet",
+      "fix": "Shadows carry offset and blur in a neutral; colour is not depth"
+    },
+    {
+      "gate": "29",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 11,
+      "evidence": "glass panel: backdrop-filter blur over a translucent black on .mission-dialog::backdrop",
+      "fix": "Solid or grained surface; elevation by lightness"
+    },
+    {
+      "gate": "41",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "app\\globals.css",
+      "line": 8,
+      "evidence": "dark surface (L 17%) on .destination-panel sets no text colour",
+      "fix": "Swap text to paper in the same rule"
+    },
+    {
+      "gate": "49",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 186,
+      "evidence": "long clickable label \"Find your place in the universe\" without nowrap",
+      "fix": "Shorten the label or set nowrap"
+    },
+    {
+      "gate": "58",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "components\\Expedition.tsx",
+      "line": 154,
+      "evidence": "hero paragraph runs 19 words",
+      "fix": "One sentence, twelve words or fewer"
+    },
+    {
+      "gate": "F3",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "app\\globals.css",
+      "line": 5,
+      "evidence": "no text-wrap: balance on any display head (26 head rule(s), e.g. h1,h2,h3,p)",
+      "fix": "Add text-wrap: balance to h1/h2-level heads"
+    },
+    {
+      "gate": "F24",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "app\\globals.css",
+      "line": 10,
+      "evidence": "a hairline border under a wide soft shadow on .final-orbit",
+      "fix": "Commit to one: a defined edge, or elevation by shadow"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+@import "./css-reset.css";
+
+:root {
+    --white-100: #FFFFFF;
+    --dark-900: #09090A;
+    --dark-600: #808090;
+    --green-400: #00FFFF;
+    --green-white-100: #00ffffc6;
+}
+
+body {
+    background: var(--dark-900);
+}
+
+/* my own classes */
+.flex {
+    display: flex;
+}
+.flex-column {
+    flex-direction: column;
+}
+.flex-row {
+    flex-direction: row;
+}
+.justify-content-center {
+    justify-content: center;
+}
+.align-items-center {
+    align-items: center;
+}
+.justify-content-between {
+    justify-content: space-between;
+}
+.flex-wrap{
+    flex-wrap: wrap;
+}

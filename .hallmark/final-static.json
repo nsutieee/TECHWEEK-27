@@ -1,0 +1,34 @@
+{
+  "summary": {
+    "fails": 0,
+    "reflex": 0,
+    "warns": 2,
+    "waived": 0,
+    "rejected": 0,
+    "answered": 0,
+    "dismissed": 0,
+    "notes": 0,
+    "files": 6,
+    "render": "off"
+  },
+  "findings": [
+    {
+      "gate": "29",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "app\\globals.css",
+      "line": 179,
+      "evidence": "glass panel: backdrop-filter blur over a translucent black on dialog::backdrop",
+      "fix": "Solid or grained surface; elevation by lightness"
+    },
+    {
+      "gate": "F15",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "app\\globals.css",
+      "line": 1,
+      "evidence": "4 different column gaps across multi-column sections (2rem, 28px, 56px, 40px)",
+      "fix": "One column gap for every multi-column section"
+    }
+  ]
+}
