@@ -7,7 +7,7 @@ Theme: Space Odyssey / Galactic Expedition. Tagline: **BEYOND THE KNOWN.**
 
 ## Current phase
 
-**Phase 0 (planning) is complete. Phase 1 has NOT been approved.**
+**Phase 0 approved 2026-11-12. Phase 1 (Foundation) implemented 2026-11-12, awaiting review. Phase 2 and Phase 3 are NOT approved.**
 
 - Do not start a phase until the project lead explicitly approves it. Approval of one phase does not extend to the next.
 - When a phase is approved, update this line with the phase number and date.
@@ -36,6 +36,17 @@ Where these documents conflict with `DESIGN.md`, `PRODUCT.md`, `README.md` or th
 7. Hybrid cinematic realism + stylized futuristic UI; deep navy, purple, solar gold.
 8. The original TechWeek logo and supplied photographs are never altered.
 
+## Approved product decisions (D1 to D8, full record in docs/MASTER_PLAN.md §7)
+
+- **D1:** HackNSUT registers on a **separate website**. `/hacknsut` is informational. Its external link appears only once the real URL is confirmed in `content/hacknsut.ts`. Never build HackNSUT teams, invite codes, team routes or team tables here, and never invent its URL.
+- **D2:** Vercel is primary (preview + production); the Dockerfile stays as a fallback. Do not deploy or configure production credentials without approval.
+- **D3:** no participant accounts in v1.
+- **D4:** keep Barlow Condensed, DM Sans and Space Mono (`app/fonts.ts`).
+- **D5:** in-house procedural shaders plus original or licensed textures, with provenance.
+- **D6:** mobile uses static images, not WebGL.
+- **D7:** Origin (Day 1) is the hero planet.
+- **D8:** event fees are unknown; never assume free and never show pricing or opening dates. No payments. All activation gates stay closed.
+
 ## Facts policy (non-negotiable)
 
 Never invent dates, times, venues, speakers, sponsors, prizes, fees, eligibility, team sizes, capacities, deadlines, registration rules, statistics or testimonials. Facts live in `content/` as `Fact<T>` (`confirmed` with a source, or `pending`). Pending facts render "To be announced". No countdown runs without a confirmed time. If you need a fact that is pending, ask; do not guess.
@@ -53,7 +64,8 @@ npm run dev            # dev server
 npm run build          # production build
 npm run typecheck      # next typegen && tsc --noEmit
 npm run lint           # eslint
-npm test               # server (node:test + PGlite) + browser (Playwright)
+npm test               # unit + server (node:test + PGlite) + browser (Playwright)
+npm run test:unit      # content model, schema rules, token contrast
 npm run test:server
 npm run test:browser
 npm run db:generate    # drizzle-kit generate (review the SQL before applying)
@@ -64,10 +76,13 @@ npm run check:launch   # reports missing launch configuration; prints names, nev
 ## Repository rules
 
 - `legacy/` is a verified archive. Never modify it.
+- `HackNSUT-Website-main/` is a separate HackNSUT website source (Create React App). Never modify it; it is excluded from this app's TypeScript project and must stay out of lint, build and deployment.
+- Content and facts live in `content/`. `lib/site-config.ts` is a compatibility adapter derived from it (removed in Phase 7).
 - Preserve `public/` assets, the logo, archive photos and their credits.
 - Dev-only routes under `app/dev/` must `notFound()` in production.
 - Do not install dependencies, run migrations against remote databases, send email, write to real Sheets or upload to real buckets without explicit approval.
-- No git repository exists yet. Initialising one is a Phase 1 item that needs approval.
+- A local git repository exists (initialised in Phase 1, no remote). Commit with Conventional Commits; never push without approval.
+- Cache Components is evaluated but **not enabled** (docs/ARCHITECTURE.md §3); adoption is a Phase 4 gate item.
 
 ## Engineering rules (full standard: ARCHITECTURE §13)
 

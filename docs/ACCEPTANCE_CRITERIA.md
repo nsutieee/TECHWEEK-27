@@ -155,18 +155,20 @@ Physical devices for the Phase 8 matrix:
 ### Phase 0: Planning
 - [x] Skill discovery reported with actual installed skills.
 - [x] CLAUDE.md and the seven planning documents created; no application code modified; no dependencies installed.
-- [ ] Project lead approves the plan and answers D1 to D8.
+- [x] Project lead approves the plan and answers D1 to D8 (2026-11-12).
 
 ### Phase 1: Foundation
 - [ ] D1 to D8 recorded as decisions.
-- [ ] Creative and rate-limit dependencies installed with exact pins; audit clean.
-- [ ] Hardened tsconfig and lint rules on; all existing code compiles; the existing 20 server and 26 browser tests still pass.
-- [ ] Cache Components adopted (or the fallback documented), with `runtime` and `force-dynamic` exports resolved.
-- [ ] Tokens live in Tailwind `@theme` with the default palette reset; fonts via `next/font/local` in woff2.
-- [ ] `content/` model with `Fact<T>`; five days; schema tests pass; `site-config` migrated.
-- [ ] All routes in ARCHITECTURE §5 render semantic skeletons with metadata; sitemap and robots exist.
+- [ ] Safe baseline: local git repository, baseline commit, baseline check results recorded.
+- [ ] Creative dependencies installed with exact pins; peer ranges satisfied; production audit clean. (Rate-limit and Vercel packages deferred to Phase 7.)
+- [ ] Hardened tsconfig on; all existing code compiles; the existing 20 server and 26 browser tests still pass.
+- [ ] Hardened ESLint rules on, and the HackNSUT folder excluded from lint.
+- [ ] Cache Components evaluated with evidence; decision and adoption plan documented; existing registration API routes unaffected.
+- [ ] Tokens live in Tailwind `@theme` with the default palette reset; fonts via `next/font/local` (woff2 conversion deferred to Phase 8).
+- [ ] `content/` model with `Fact<T>`; five days; HackNSUT external; fees pending; schema tests pass; `site-config` adapted without behaviour change.
+- [ ] Route skeletons with metadata; sitemap and robots; `/hacknsut` informational with a non-clickable pending CTA; `/register/hacknsut` redirects.
 - [ ] DESIGN.md, PRODUCT.md and README.md rewritten for '27.
-- [ ] CI runs typecheck, lint, unit, server and E2E.
+- [ ] CI runs lint, typecheck, unit, server, E2E, build and audit.
 
 ### Phase 2: Design system
 - [ ] Every DESIGN_SYSTEM §8 component exists in `/dev/ui-lab` with all states and Worst case and Empty fixtures.
@@ -187,6 +189,7 @@ Physical devices for the Phase 8 matrix:
 - [ ] LCP is the still in all tiers; budgets in §2.1 met for home.
 - [ ] The canvas fade is invisible except for motion starting (side-by-side frame capture).
 - [ ] Reduced motion and pause behaviour match MOTION_SPECIFICATION §9.
+- [ ] Cache Components adopted per the ARCHITECTURE §3 plan (registration state, health and OG caching verified), or a recorded decision not to.
 
 ### Phase 5: Galaxy and day navigation
 - [ ] Five stations with chapters; the rail works by pointer (animated), keyboard (instant), reduced motion (instant) and in lite and static (anchors).

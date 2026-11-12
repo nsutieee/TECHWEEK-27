@@ -66,7 +66,13 @@ Not adopted, with reasons: Lenis or ScrollSmoother (scroll hijack harms accessib
 
 - **Server Components by default.** Client components only at leaves that need state, effects, browser APIs or event handlers: header menu, day rail behaviour, SceneHost, forms, consent, the 24-hour dial.
 - **Content is static TypeScript**, so every content route is prerendered at build time with `generateStaticParams`.
-- **Cache Components (recommended, verified in Phase 1).** Enable `cacheComponents: true` and `partialPrefetching: true` per the Next 16.4 docs. Consequences to handle:
+- **Cache Components: evaluated in Phase 1, not yet adopted.** Evidence (branch `experiment/cache-components`, commit `2d3e41e`): enabling `cacheComponents` + `partialPrefetching`, removing the four `runtime` exports and two `force-dynamic` exports, and marking the empty-catalog routes `instant = false` gives a passing `next build` and **34/34 Playwright tests in development**. It is not enabled on `main` because the route table changes caching semantics silently:
+  - `/` and `/register` become fully static, so `registrationIsOpen()` would be evaluated at **build** time. The Docker fallback builds without secrets, so registration would stay closed even after runtime configuration.
+  - `/api/health` becomes a prerendered static response and stops proving liveness.
+  - `/opengraph-image` changes from static to per-request rendering.
+  - An empty event catalog cannot satisfy `generateStaticParams` (it must return at least one param).
+
+  **Adoption plan:** Phase 4 (home rebuild) and Phase 7 (`/register` rebuild) introduce a designed `<Suspense>` boundary that calls `connection()` for the registration-state hole. `/api/health` gains `await connection()`, the OG image gets `'use cache'`, and the catalog routes keep `instant = false` while the catalog is empty. Adoption is a gate item in Phase 4, verified against the same build and test evidence. Until then, the consequences below describe the adopted state:
   - Remove `export const runtime = 'nodejs'` from the four route handlers (Node is the default runtime and the only one Cache Components supports).
   - Remove `export const dynamic = 'force-dynamic'` from `app/page.tsx` and `app/register/page.tsx`. Move request-time reads (registration open state, which depends on server env and the clock) into components wrapped in `<Suspense>` that call `connection()`, so the shell stays static.
   - Navigation uses React `<Activity>`: a hidden route keeps state, and its effects are cleaned up. The R3F canvas and all ScrollTriggers must release their GL context and listeners on hide and rebuild on show (see §6.8). Read `node_modules/next/dist/docs/01-app/02-guides/preserving-ui-state.md` first.
@@ -566,7 +572,7 @@ These apply to every `.ts` and `.tsx` file. They implement `ecc:typescript-patte
 
 ### 13.1 Compiler
 
-Keep `strict: true` and add in Phase 1 (fixing any fallout in the same phase):
+`strict: true` plus, adopted in Phase 1 with all fallout fixed (about 20 real narrowing gaps, none changing behaviour):
 
 ```jsonc
 "noUncheckedIndexedAccess": true,
@@ -574,15 +580,20 @@ Keep `strict: true` and add in Phase 1 (fixing any fallout in the same phase):
 "noImplicitOverride": true,
 "noImplicitReturns": true,
 "noFallthroughCasesInSwitch": true,
-"noPropertyAccessFromIndexSignature": true,
 "forceConsistentCasingInFileNames": true
 ```
 
-`verbatimModuleSyntax` is adopted if the Next build is clean with it; otherwise `consistent-type-imports` is enforced by ESLint.
+Not adopted, with reasons:
+- `noPropertyAccessFromIndexSignature`: it forces `process.env['X']` over `process.env.X` throughout. Environment access is already validated once by Zod in `lib/server/config.ts`, so the flag adds noise without catching anything.
+- `verbatimModuleSyntax`: replaced by the ESLint `consistent-type-imports` rule (§13.2), which gives the same discipline without fighting Next's module handling.
+
+`HackNSUT-Website-main/` and `legacy/` are excluded from the TypeScript project.
 
 ### 13.2 Lint (additions to the existing flat config)
 
-`@typescript-eslint/no-explicit-any: error`, `consistent-type-imports`, `switch-exhaustiveness-check`, `no-floating-promises` and `no-misused-promises` (type-aware via `parserOptions.projectService`), `no-non-null-assertion: warn`, and `react-hooks` rules on.
+`@typescript-eslint/no-explicit-any: error`, `consistent-type-imports`, `switch-exhaustiveness-check`, `no-floating-promises` (with `allowForKnownSafeCalls` for `node:test`'s `test`, `describe`, `before`, `after` and similar, whose promises the runner tracks) and `no-misused-promises` (type-aware via `parserOptions.projectService`), `no-non-null-assertion: warn`, and `react-hooks` rules on. The flat config must also ignore `HackNSUT-Website-main/**`.
+
+**Status (Phase 1):** the change to `eslint.config.ts` is written but was blocked by the ECC `config-protection` hook, which forbids edits to linter configs. It needs the project lead to apply it or to allow the edit (see the Phase 1 report).
 
 ### 13.3 Rules
 

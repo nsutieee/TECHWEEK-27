@@ -126,6 +126,7 @@ HackNSUT is not a sixth planet. It is **Mission Control**, the orbital station f
 - **Typography:** the most instrument-heavy surface on the site. Mono numerals are allowed for the dial and times; labels stay sentence case.
 - **Imagery:** archive photographs of students building at laptops (real, credited). No stock hackers in hoodies.
 - **Where it appears:** the homepage feature section after the galaxy, the `/hacknsut` page, and the nav. It also appears on its day's chapter once organisers confirm which day hosts it.
+- **Registration (D1):** HackNSUT registers on its own separate website. `/hacknsut` is informational. Its call to action, "Register on the HackNSUT website", appears only once the real URL is confirmed. Until then the page reads "The registration link will be published here once it is confirmed." as plain text, never a placeholder link or invented domain. Navigation into the page keeps the label "Enter Mission Control".
 
 ## 8. Photography and archive
 

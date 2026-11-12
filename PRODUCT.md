@@ -8,28 +8,32 @@ web
 
 ## Users
 
-Prospective TechWeek participants looking to explore the event, discover activities and eventually register. The student-event audience follows from the user's IEEE NSUT event brief; precise eligibility remains undecided.
+University students and technologists who want to explore TechWeek '27, find events across its five days, and register for TechWeek events. Precise eligibility is not yet confirmed.
 
 ## Product Purpose
 
-Present TechWeek 2027, IEEE NSUT's flagship event, as a Galactic Expedition. Connect the festival to the separate HackNSUT: Mission Control hackathon site when that site is available.
+Present TechWeek '27, IEEE NSUT's technology festival, as a Space Odyssey: Galactic Expedition under the tagline BEYOND THE KNOWN. Five festival days are five worlds (Origin, Nexus, Forge, Aurora, Zenith). Visitors arrive at a massive purple planet, travel the system by scroll or jump directly to any day, choose an event, and register for it (event-first). HackNSUT: Mission Control, a 24-hour hackathon, is featured on an informational page; its registration happens on a separate HackNSUT website.
 
 ## Capabilities and Constraints
 
-Next.js 16 App Router, React 19, strict TypeScript/TSX and Tailwind CSS 4. Interactions include planetary programme tabs, a locally stored mission shortlist, FAQs and a labelled 24-hour countdown simulator. Registration UI/API, Drizzle/Postgres persistence, private S3 upload signing, Turnstile, Brevo/Sheets outbox delivery and consent-gated PostHog are implemented for configuration. Registration stays closed: no credentials or published event rules are supplied. Dates, programme, eligibility, fees, speakers, sponsors and HackNSUT URL remain unconfirmed. The proposed registration contract is individual events; HackNSUT crews belong on the separate site.
+Next.js 16 App Router, React 19, strict TypeScript, Tailwind CSS 4, Drizzle + Neon Postgres, S3 presigned uploads, Brevo, Google Sheets, Cloudflare Turnstile, distributed rate limiting and consent-gated PostHog; Three.js, React Three Fiber and GSAP for the cinematic layer. Hosting is Vercel, with the Dockerfile as a fallback.
+
+Desktop is cinematic (WebGL, scroll-driven); mobile uses optimised still images, not WebGL. There are no participant accounts. There is no payment gateway: event fees are unconfirmed, events are not assumed free, and every registration activation gate stays closed until organisers approve rules, fees and dates. HackNSUT has no internal registration, teams or team routes.
+
+Decision record: docs/MASTER_PLAN.md §7. Architecture: docs/ARCHITECTURE.md.
 
 ## Brand Commitments
 
-TechWeek's original public logo and images are supplied by the user and must be preserved. Keep the navy/purple/gold Space Odyssey theme, planetary days, astronauts and crews. Techfest.org is a quality/immersive-event reference, not a source of borrowed branding or event claims. The user approved the documented execution plan and explicitly requested implementation.
+Keep the original TechWeek logo (white/cyan mark) and supplied photographs unaltered. Palette: deep navy, purple, solar gold. Typefaces: Barlow Condensed, DM Sans, Space Mono (locally hosted, OFL). Direction: hybrid cinematic realism plus a stylized but truthful instrument UI. Techfest.org is a quality reference only; no borrowed branding or event claims.
 
 ## Evidence on Hand
 
-Original logos/icons in `public`; event photography in `public/img`. Inspected photographs show participants collaborating at laptops and discussing ideas. Preserve visible Junoon credits where present. No verified 2027 schedule, testimonials, sponsor roster or attendance metrics are supplied.
+Original logos and icons in `public`; TechWeek event photography in `public/img` (some credited to Junoon, the NSUT photography club); Solar System Scope planet textures (CC BY 4.0) in `public/textures`. No confirmed 2027 dates, venues, events, speakers, sponsors, fees, team sizes, eligibility or HackNSUT URL. The only confirmed programme facts are five festival days and a 24-hour HackNSUT. These live in `content/` as typed facts.
 
 ## Product Principles
 
-- The event's identity and next action must be clear immediately.
-- Use authentic branding and event imagery.
-- Preserve working interactions through the redesign.
-- Clearly distinguish a concept preview from an actual registration or live countdown.
-- Serve a responsive, keyboard-usable experience with reduced-motion support.
+- The event's identity and next action are clear within the first screen.
+- Never present an unconfirmed fact as established; pending facts read "To be announced".
+- Spend boldness in one place: the reveal of the five worlds. Keep everything else quiet and precise.
+- Every cinematic moment has a fast, accessible equivalent (stills, schedule, direct day links).
+- Keyboard, screen reader, reduced motion and a pause control are first-class, not add-ons.

@@ -122,7 +122,9 @@ The existing `line-strong` hairline (`#c4bad15c`) blended over navy reaches abou
 
 ## 4. Typography
 
-Faces (retained, pending D4): local OFL files in `public/fonts/`, loaded with `font-display: swap` and size-adjusted fallbacks to avoid CLS. In Phase 1, move to `next/font/local` for automatic preload and fallback metrics.
+Faces (retained, D4): local OFL files in `public/fonts/`, loaded through `next/font/local` in `app/fonts.ts` (Phase 1) with `display: swap`, preload for display and body, and Arial-derived size-adjusted fallbacks. The token `--font-*` values reference the `--font-face-*` variables that `next/font` sets on `<html>`.
+
+**Known gap (Phase 2):** `dm-sans.ttf` is a static 400-weight file, but it has always been declared as covering 400 to 700. DM Sans text styled at 500 or 600 therefore renders at regular 400 weight today. Phase 1 preserves that rendering exactly. Phase 2 adds the real 500 and 600 OFL files (via `npm run fonts:download` with weight files) and re-baselines visuals. Woff2 conversion is a Phase 8 performance item.
 
 | Role | Family | Use |
 | --- | --- | --- |

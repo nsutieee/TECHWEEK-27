@@ -1,85 +1,60 @@
-# TechWeek '27 - Galactic Expedition
+# TechWeek '27: Space Odyssey, Galactic Expedition
 
-Space Odyssey website for IEEE NSUT's flagship event. Next.js 16 App Router, React 19, TypeScript (strict mode), Tailwind CSS 4.
+Website for TechWeek '27, IEEE NSUT's technology festival. Tagline: **BEYOND THE KNOWN.** Five festival days are five worlds: Origin, Nexus, Forge, Aurora and Zenith. HackNSUT: Mission Control is the 24-hour flagship hackathon; it registers on its own website.
+
+Next.js 16 App Router, React 19, strict TypeScript, Tailwind CSS 4, Drizzle + Neon Postgres, Three.js / React Three Fiber / GSAP for the cinematic layer. Hosting: Vercel (primary), Docker (fallback).
+
+## Status
+
+| Phase | State |
+| --- | --- |
+| 0. Planning | Approved 2026-11-12 |
+| 1. Foundation | Implemented, awaiting review |
+| 2 onward | Not started; each phase needs explicit approval |
+
+Start with [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md) for decisions (D1 to D8), the facts register and the phase plan. AI agents follow [CLAUDE.md](CLAUDE.md).
 
 ## Development
 
-Requires Node.js 20.9 or newer.
+Requires Node.js 20.9 or newer (CI uses 22). On Windows PowerShell, use `npm.cmd` if script execution is restricted.
 
 ```sh
 npm install
-npm run dev
+npm run dev            # http://localhost:3000
+npm run typecheck      # route typegen + tsc (hardened strict flags)
+npm run lint
+npm test               # unit + server (PGlite) + browser (Playwright, installed Chrome)
+npm run build && npm start
 ```
 
-Open http://localhost:3000. Use `npm.cmd` on Windows if PowerShell restricts npm scripts.
-
-```sh
-npm run build
-npm start
-```
-
-`npm start` serves the production build; `npm run dev` starts live development.
-
-## Current experience
-
-- Responsive planetary hero with locally hosted textures.
-- Three concept destinations, keyboard-accessible tabs, and mission dialogs.
-- Flight plan stored on the device, with an in-memory fallback.
-- HackNSUT feature introducing the separate Mission Control website.
-- Clearly labelled 24-hour launch simulator with start, pause, resume, and reset.
-- Native dialogs, FAQ disclosures, mobile navigation, and reduced-motion support.
-
-The three-day itinerary and mission names are creative proposals, not a confirmed programme. Dates, eligibility, and registration are marked as pending. A saved flight plan is not registration. Connect the HackNSUT destination when its separate website exists.
+Individual suites: `npm run test:unit`, `npm run test:server`, `npm run test:browser`. Browser tests use installed Google Chrome; without it, install Playwright Chromium and adjust `channel` in `playwright.config.ts`.
 
 ## Structure
 
-- `app/`: Next.js routes, metadata, styles, and icon.
-- `components/Expedition.tsx`: typed interface, mission data, and local interactions.
-- `public/textures/`: planetary assets.
-- `tests/`: browser interaction and responsive-layout checks.
-- `scripts/`: TypeScript maintenance scripts, run with `tsx`.
-- `legacy/`: untouched 2023 reference source in `2023-source/`, a ZIP backup verified against all 176 originals by SHA-256, verification manifest, and original dependency manifests. Not part of the maintained TypeScript project.
-- `docs/AVAILABLE_SKILLS.md`: inventory of locally installed skill instructions.
-- `docs/UI_REVIEW.md`: applied UI skills, reproduced issues, fixes, and verification limits.
-- `docs/SKILLS_EXECUTION_PLAN.md`: phased design and engineering plan, including Hallmark, Impeccable, Taste frontend, UI/UX Pro Max, ECC and Karpathy.
-- `docs/SKILL_APPLICATION_MATRIX.md`: scope/status coverage of 515 distinct skill names across Codex, Agents and Claude locations.
-- `docs/PUBLIC_ASSETS.md`: original public-asset inventory and intended use.
-- `docs/REDESIGN_REVIEW.md`: implemented cinematic redesign, actual test results, independent review disposition and limits.
-- `docs/ARTWORK.md`: generated hero provenance and exact prompt location.
-- `docs/PLAN_STATUS.md`: current completion ledger and remaining external activation inputs.
-- `docs/REGISTRATION_VERIFICATION.md`: final 20 server/26 browser checks, reviews and standalone production smoke results.
+| Path | Purpose |
+| --- | --- |
+| `app/` | Routes. Home (`/`, previous build until Phase 4), `/days/[day]`, `/events/[slug]`, `/schedule`, `/hacknsut`, `/register`, `/register/[slug]`, `/privacy`, `sitemap.ts`, `robots.ts`, API routes under `app/api/` |
+| `app/tokens.css` | Design tokens (Tailwind 4 `@theme static`); see `DESIGN.md` and `docs/DESIGN_SYSTEM.md` |
+| `app/fonts.ts` | Local fonts through `next/font/local` |
+| `content/` | Typed festival content: days, planets, events, HackNSUT, festival facts. Every fact is `confirmed` with a source or `pending` |
+| `components/` | UI. `layout/PageFrame`, `ui/PendingFact` (Phase 1); the previous build's components until their phases replace them |
+| `lib/registration/`, `lib/server/`, `lib/db/` | Registration domain, providers (Brevo, Sheets, S3, Turnstile), Drizzle schema and client |
+| `lib/site-config.ts` | Compatibility adapter derived from `content/` (removed in Phase 7) |
+| `tests/unit`, `tests/server`, `tests/*.spec.ts` | Unit (content, schema, token contrast), server (PGlite), browser (Playwright + axe) |
+| `docs/` | Planning set (MASTER_PLAN, CREATIVE_DIRECTION, DESIGN_SYSTEM, ARCHITECTURE, MOTION_SPECIFICATION, DEVELOPMENT_ROADMAP, ACCEPTANCE_CRITERIA) plus earlier review records |
+| `legacy/` | Untouched 2023 source and verified backup. Not part of the app |
+| `HackNSUT-Website-main/` | Separate HackNSUT website source (Create React App). Preserved; excluded from this app's tooling and build |
 
-## Browser checks
+## Facts and registration
 
-```sh
-npm run typecheck
-npm test
-```
+Nothing is invented. Dates, venues, events, fees, rules, the privacy contact and the HackNSUT URL are pending in `content/` and render "To be announced". Event fees are unconfirmed and no payment gateway exists, so an event can open online registration only once its fee is confirmed free, and every activation gate in `content/festival.ts` stays closed until organisers approve. `npm run check:launch` lists what is still missing, without printing secret values.
 
-Tests use installed Google Chrome and a local development server. Without Chrome, install Playwright Chromium and adjust `channel` in `playwright.config.ts`.
+The registration backend (Zod contract, idempotent Drizzle transactions, outbox delivery to Brevo and Google Sheets, private S3 presigned uploads, Turnstile, consent-gated PostHog) is implemented and tested. Distributed rate limiting (Upstash) and Vercel Cron recovery arrive in Phase 7. Deployment, migration and provider configuration: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). API contract: [docs/REGISTRATION_API.md](docs/REGISTRATION_API.md).
 
-All maintained application code, configs that support TypeScript, browser tests, and scripts use `.ts` or `.tsx`. `allowJs` is disabled. PostCSS uses `postcss.config.json` because Next.js does not load a TypeScript PostCSS config. Re-download the local fonts with `npm run fonts:download`.
+## Configuration
 
-The development-only UI lab at `/dev/ui-lab` stress-tests the shared flight plan and archive gallery with Demo data / Worst case / Empty / One controls. It is unavailable in production. Gallery fixtures include long captions and failed image loading with reserved dimensions. The public site includes mobile safe-area support, immediate keyboard focus navigation, and a pause control for ambient radar motion. The browser suite uses two workers to limit local development-server contention.
+Copy `.env.example` to `.env.local`. `NEXT_PUBLIC_SITE_URL` must be the real public HTTPS origin before a deployment build; no production domain has been chosen, and local builds fall back to localhost. Secrets are server-only and, on Vercel, stored as Sensitive environment variables per environment.
 
-The redesigned homepage uses the original TechWeek logo, a locally generated space-scene hero, and three original archive photographs with a native viewer. Brand and planetary styles share `app/tokens.css`. Phosphor supplies the icon family. `PRODUCT.md`, `DESIGN.md` and `docs/design/homepage.md` capture the implemented direction. See `docs/REDESIGN_REVIEW.md` for verified results and unresolved limits.
+## Credits
 
-## Sharing and launch configuration
-
-The branded 404 page uses ordinary browser links for recovery, including when JavaScript is unavailable. `app/opengraph-image.tsx` generates the 1200×630 sharing image from the original logo, existing planetary texture, local font and shared colour tokens. Responses include MIME-sniffing and referrer-policy headers.
-
-Before the deployment build, copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the real public HTTPS origin. The variable is public. Its example domain is a placeholder; no production hostname has been chosen. When unset, Next.js emits a metadata warning and resolves sharing URLs to localhost, which is suitable only for local preview. Restart/rebuild after changing it.
-
-See `docs/UI_READINESS.md` for the current checks and launch limits, `docs/MOTION_REVIEW.md` for the scoped motion audit, and `docs/READINESS_FINISH_REVIEW.md` for the independent recovery/share verdict. Publishing and live registration remain separate steps.
-
-## Integrations still to connect
-
-The adapters and guarded API routes are implemented: Drizzle/Postgres transactions, presigned private S3 uploads, Brevo HTTP confirmations, deterministic Google Sheets sync, Turnstile verification, bounded in-memory rate limiting and optional consent-gated PostHog. The public `/register` route stays closed until the proposed individual-event contract, programme/privacy requirements and provider configuration are confirmed. No live provider calls or external submissions were made by this implementation session.
-
-`lib/site-config.ts` holds event admission, published event rules, policy review, privacy/retention wording, the future HackNSUT URL and an optional real launch timestamp. Defaults invent no event facts. `/dev/registration` is an isolated development fixture, unavailable in production; synthetic CAPTCHA is never a server bypass.
-
-Run `npm run test:server` for migration/repository/provider failure tests on local PostgreSQL via PGlite; `npm run test:browser` for the UI suite, or `npm test` for both. `npm run lint` checks the maintained TypeScript/TSX. TypeScript 7's binary runs beside the TypeScript 6 compatibility API used by ESLint. Dependency overrides address the installed development-tool advisories and are validated by lint, migration generation and the dependency audit.
-
-Configuration, migration, authenticated delivery scheduling, S3 CORS/IAM, Sheets capacity, retention and rollback instructions are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The shared API contract is documented in [docs/REGISTRATION_API.md](docs/REGISTRATION_API.md). A standalone Node Dockerfile and CI verification workflow are included; the old static Firebase deployment files are archived under `legacy/2023-deployment`.
-
-Fonts (DM Sans, Barlow Condensed, Space Mono) are locally hosted with their Open Font License files in `public/fonts/`. Planet textures: [Solar System Scope](https://www.solarsystemscope.com/textures/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), colour-treated in CSS. Inspiration reference: [Techfest](https://techfest.org); no Techfest assets reused.
+Fonts: Barlow Condensed, DM Sans and Space Mono, locally hosted with their Open Font License files in `public/fonts/`. Planet textures: [Solar System Scope](https://www.solarsystemscope.com/textures/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Event photography: TechWeek archive, with Junoon credits where present. Techfest.org is a quality reference only; no Techfest assets are reused.

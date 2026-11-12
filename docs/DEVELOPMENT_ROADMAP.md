@@ -35,10 +35,10 @@ Sizes are relative effort (S, M, L, XL), not calendar promises. Dates depend on 
 
 ## 2. Phases
 
-### Phase 0: Discovery and planning (done, awaiting approval)
+### Phase 0: Discovery and planning (approved 2026-11-12)
 
 - Deliverables: CLAUDE.md and the seven planning documents.
-- Exit: project lead approves the plan and answers D1 to D8 (MASTER_PLAN §7).
+- Exit: approved; D1 to D8 decided (MASTER_PLAN §7).
 
 ### Phase 1: Foundation (M)
 
@@ -46,15 +46,16 @@ Goal: a clean base that every later phase builds on, with nothing visual yet.
 
 | Work item | Detail |
 | --- | --- |
-| Record decisions | Write D1 to D8 outcomes into MASTER_PLAN as decided (ADR entries) |
-| Dependencies | Install exact-pinned `three`, `@types/three`, `@react-three/fiber`, `@react-three/drei`, `gsap`, `@gsap/react`, `@upstash/ratelimit`, `@upstash/redis` (+ `@vercel/functions` if D2 is Vercel). Run audit. |
-| TypeScript and lint hardening | Add the compiler flags and lint rules in ARCHITECTURE §13 and fix all fallout in existing code |
-| Next config | Evaluate and adopt Cache Components (ARCHITECTURE §3): remove `runtime` and `force-dynamic` exports, add Suspense holes; add security headers; CSP report-only |
-| Styles | Move tokens into Tailwind 4 `@theme` with the reset palette; add the new primitives and semantics (DESIGN_SYSTEM §2 and §3); `next/font/local` for the three faces |
-| Content model | `content/` with `Fact<T>`, five days, planets, empty or pending event catalog, Zod schema and tests; migrate `lib/site-config.ts` |
-| Route skeletons | All routes in ARCHITECTURE §5 rendering semantic placeholder structure, metadata, `generateStaticParams`, `sitemap`, `robots` |
-| Project docs | Rewrite `DESIGN.md` (from DESIGN_SYSTEM), `PRODUCT.md` (five days, HackNSUT scope) and `README.md` (Impeccable redesign rule) |
-| CI | Typecheck, lint, unit, server and E2E on every push; bundle-size report |
+| Record decisions | D1 to D8 recorded in MASTER_PLAN §7 |
+| Safe baseline | Local git repository with the untouched baseline committed; baseline checks recorded before any change |
+| Dependencies | Exact-pinned creative stack: `three`, `@types/three`, `@react-three/fiber`, `@react-three/drei`, `gsap`, `@gsap/react` (installed now to retire React 19.3 peer-compatibility risk before Phase 3). `@upstash/*` and `@vercel/functions` move to **Phase 7**, when the code that uses them is written (no unused runtime dependencies). |
+| TypeScript and lint hardening | Compiler flags and lint rules in ARCHITECTURE §13; all fallout fixed without behaviour change |
+| Next config | Evaluate Cache Components on a branch (result: deferred to Phase 4, ARCHITECTURE §3); security headers; production-only CSP report-only; `/register/hacknsut` redirect; immutable caching for versioned `/scene/*` assets |
+| Styles | Tokens in Tailwind 4 `@theme static` with the default palette reset; new primitives and semantics; `next/font/local` over the existing TTF files (woff2 conversion moves to Phase 8 because it needs a Brotli encoder not present locally) |
+| Content model | `content/` with `Fact<T>`, five days, planets, an empty event catalog, HackNSUT as external, Zod schema and unit tests; `lib/site-config.ts` kept as a compatibility adapter until Phase 7 |
+| Route skeletons | `/days/[day]`, `/events/[slug]`, `/schedule`, `/hacknsut`, `/register/[slug]`, metadata, `sitemap`, `robots`; the existing home and `/register` pages are preserved until their rebuild phases |
+| Project docs | Rewrite `DESIGN.md`, `PRODUCT.md` and `README.md` for '27 |
+| CI | Unit tests added to `npm test` and the CI workflow (bundle-size report moves to Phase 4, when the 3D chunk exists) |
 
 Skills: `ecc:typescript-patterns`, `ecc:coding-standards`, `ecc:nextjs-turbopack`, `impeccable` (`init`, `document`), `superpowers:verification-before-completion`.
 Depends on: Phase 0 approval.
@@ -90,6 +91,7 @@ Goal: the first screen, finished to launch quality in every tier.
 - Hero composition (CREATIVE_DIRECTION §5) with stills as the LCP and the canvas upgrade in the full tier.
 - Class B fade-in, Class D ambient, pointer parallax, and the hero pull-back scroll (MOTION_SPECIFICATION §4).
 - Header behaviour over the hero.
+- Adopt Cache Components with a designed `<Suspense>` + `connection()` registration-state boundary (ARCHITECTURE §3 adoption plan), or record why not.
 - Skills: `hallmark` hero review, `emil-design-eng`, `impeccable` `critique`, `animation-performance`.
 - Depends on: 2, 3.
 
@@ -117,10 +119,12 @@ Goal: every page a visitor can reach, rendering confirmed facts and honest pendi
 
 Goal: event-first registration, production-ready behind the existing activation gate.
 
-- Contract v2, policy checks, `isRegistrationOpen`, schema v2 migration, capacity and team concurrency (D1), distributed rate limiting, Turnstile hardening, `after()` delivery plus cron, Brevo templates, Sheets columns and neutralisation, S3 signature check, purge script, PostHog taxonomy.
-- Registration UI: event-first form, team steps, error summary, receipt, upload step, all content states.
+- Contract v2 (individual only), policy checks, `isRegistrationOpen` (fee must be confirmed free, D8), schema v2 migration, capacity concurrency, distributed rate limiting (install `@upstash/ratelimit`, `@upstash/redis`), Turnstile hardening, `after()` delivery, a **GET** handler for Vercel Cron recovery on `/api/internal/deliveries`, `attachDatabasePool` (install `@vercel/functions`), Brevo template, Sheets columns and neutralisation, S3 signature check, purge script, PostHog taxonomy. Remove the `lib/site-config.ts` adapter.
+- **No HackNSUT registration, no teams, no team API routes or tables (D1).** HackNSUT stays an external link from `/hacknsut`.
+- **No payments (D8).** All activation gates stay closed until organisers approve rules, fees and opening dates.
+- Registration UI: event-first form, error summary, receipt, upload step, all content states.
 - Skills: `ecc:security-review`, `ecc:postgres-patterns`, `ecc:database-migrations`, `agent-skills:security-and-hardening`, `superpowers:test-driven-development`. Reviews: `ecc:security-reviewer`, `ecc:database-reviewer`.
-- Depends on: 1. Needs D1, D2, D3 and D8. Real activation needs per-event rules from organisers.
+- Depends on: 1. Real activation needs per-event rules, confirmed free fees and opening dates from organisers.
 
 ### Phase 8: Hardening and QA (M)
 
@@ -144,12 +148,14 @@ Goal: prove the whole site meets every non-functional requirement.
 
 | Input | Needed by | Blocks |
 | --- | --- | --- |
-| Answers to D1 to D8 | Phase 1 start | Everything |
+| Answers to D1 to D8 | Phase 1 start | Received 2026-11-12 |
+| HackNSUT external registration URL | Phase 6 (soft) | `/hacknsut` shows a non-clickable pending state until supplied |
+| Event fees (free or paid) per event | Phase 7 activation | No event can open online registration until its fee is confirmed free; paid events need an approved payments phase |
 | Sign-off on the five planet intents and hero copy | Phase 4 | Hero and chapter copy (placeholders allowed until then) |
 | Festival dates per day | Phase 6 (soft), Phase 9 (hard) | Day pages show "To be announced" until confirmed |
 | Event catalog (titles, days, times, venues) | Phase 6 (soft) | Event pages, schedule |
 | Per-event registration rules | Phase 7 activation | Opening registration |
-| HackNSUT facts (date, start time, team size, eligibility, tracks) | Phase 6 and 7 | Dial countdown and team limits |
+| HackNSUT facts (date, start time, team size, eligibility, tracks) | Phase 6 | Dial countdown and the information shown on `/hacknsut` |
 | Privacy contact and retention period | Phase 9 (hard) | Registration cannot open (existing gate) |
 | Domain and provider accounts | Phase 9 | Launch |
 | Additional photography and credits | Phase 6 (soft) | Archive depth |
@@ -161,7 +167,7 @@ Goal: prove the whole site meets every non-functional requirement.
 - **Test first for logic** (contract, policy, tier, flight path, rate limits): write the failing test, then the code.
 - **Evidence over claims:** each gate report lists the commands run and their real output, screenshots taken, and what was not verified.
 - **No speculative features:** nothing outside the routes and components in these documents without an approved change.
-- **Commit hygiene (when git is initialised):** Conventional Commits, one logical change per commit. The repository is not currently a git repository; initialising one is recommended at the start of Phase 1, with approval.
+- **Commit hygiene:** a local git repository was initialised in Phase 1 (baseline commit `28bcda7`; no remote). Conventional Commits, one logical change per commit. Pushing to a remote needs the project lead's approval.
 
 ## 5. Risk register
 
@@ -175,3 +181,5 @@ Goal: prove the whole site meets every non-functional requirement.
 | Email deliverability (institutional spam filters) | Medium | Medium | Verified domain with SPF, DKIM and DMARC; plain-text part; test sends to common university domains |
 | Scope creep (accounts, payments, admin UI) | Medium | High | D3 and D8 decided up front; any change goes through MASTER_PLAN |
 | 3D asset licensing | Low | High | Provenance file; CC0 or CC BY only; generated or authored textures preferred |
+| `HackNSUT-Website-main/` (separate CRA site in the repo root) leaks into tooling or deployment | Medium | Low | Excluded from tsconfig and (pending hook approval) ESLint; `.vercelignore` and `.dockerignore` exclusions in Phase 9 |
+| Drei's `stats-gl` bundles a second copy of three (0.170) | Low | Medium | Never import Stats or Perf monitors in production code; bundle check in Phase 4 |

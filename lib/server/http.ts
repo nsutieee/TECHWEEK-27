@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import type { z } from 'zod';
 import type { ApiErrorCode, ApiFailure } from '../registration/contract';
 
 export class HttpError extends Error {
